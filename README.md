@@ -20,38 +20,38 @@ python tools/build.py
 
 This copies the partials into every page (between the `<!-- @include … -->` / `<!-- @end … -->` markers — never edit inside those by hand), marks the current page in the nav, stamps CSS/JS links with a content hash so visitors always get the latest version, and updates the "Site updated" month in the footer. Commit the updated pages afterwards.
 
-`404.html` is not built: it uses root paths (`/assets/…`) so it works at any missing URL.
+`404.html` is not built from the partials (see below), but the script keeps its stylesheet link up to date.
 
 ### Files
 
-- `index.html` — Home: interactive dust hero, headline stats, plain-language "how it works", page links, project status.
-- `ares.html` — Product page with a sticky in-page menu: problem, how it works (with diagrams), the numbers (chart + key specs), taxi-time calculator, **The technicalities** (a dark datasheet section with tabs: governing physics and the micro-gap scaling argument, design point, full model tables, assumptions and model limits), validation roadmap, open challenges, market and targets.
-- `about.html` — Team story and member cards (initial avatars until photos exist).
-- `contact.html` — Contact cards and topic cards that open a pre-filled email.
+- `index.html` — Home. A pinned, scroll-driven scene of ARES-Core in six chapters (the product, where it sits behind the HP compressor, charge, push, dump, result), then the flight sand budget (planning or nominal case), why the HP compressor exit, the cost to the engine (numbers that roll into place), the money, the roadmap, common questions and a call to action. In the scene you can drag to turn the model and use the left and right arrow keys to step between chapters; on large screens a small log shows grains being captured or bouncing.
+- `ares.html` — ARES-Core technical data, with a sticky section nav: design at a glance (with a section drawing of one gap), air conditions, the three proofs (sparking, charging, drift), capture per flight with the slit pass-rate calculator, pressure loss, mass, power and dump flow, other checks, what is proven and what needs testing, and money.
+- `about.html` — The team: one card per director (initial avatars until photos exist).
+- `contact.html` — Contact lines (with a button that copies the email address) and topic cards that open a pre-filled email.
+- `404.html` — Not built from the partials: it uses root paths (`/assets/…`) so it works at any missing URL. The build script still updates its stylesheet and script links. `assets/js/nf.js` draws sand that the pointer charges and pushes through a slotted wall.
 - `partials/` — Shared head, header and footer (see above).
 - `tools/build.py` — The sync script.
-- `assets/css/styles.css` — Design system: fonts, theme tokens (light/dark), components.
-- `assets/js/main.js` — Theme toggle, header state and reading progress, scroll reveals, sub-nav highlighting, glossary pop-ups, card glow, technicalities tabs, count-up figures (add `data-count="69"` to an element whose text contains 69), dust calculator.
-- `assets/js/hero.js` — Home hero: dust that gets charged and captured by the pointer (or by an automatic collector on touch screens).
+- `assets/css/styles.css` — Design system: fonts, theme tokens (dark by default, light "paper" theme on the theme button), components, print styles.
+- `assets/js/core-scene.js` — The home page scene: a see-through model of ARES-Core drawn on a canvas (75 ring gaps between r 0.27 and 0.53 m, charge stage 6 cm, push stage 8 cm), with sand grains that charge, drift to the slotted walls and leave through the slits. The scroll moves the camera between chapters; it also drives the chapter captions, counter and side rail. It stops when off screen and shows still frames for reduced-motion users.
+- `assets/js/main.js` — Smooth wheel scrolling (desktop mouse and trackpad only; `window.aresScroll`), in-page links that glide, theme switch, header state, charts that draw in once, rolling numbers (`data-roll`), sliding segmented switches, the copy button, the sand budget switch, the slit pass-rate calculator, the data page's section nav and glossary pop-ups.
 - `assets/fonts/` — Self-hosted Manrope and Rajdhani (SIL Open Font License, see `LICENSE.txt`).
 - `assets/img/` — The ARES "capture rings" logo set, plus team photos:
   - `logo.svg` / `logo-light.svg`: full lockup (symbol + ARES + AEROVATION) for dark / light backgrounds
   - `logo-mark.svg` / `logo-mark-light.svg`: symbol only, dark / light backgrounds
   - `logo-mono-white.svg` / `logo-mono-black.svg`: one-colour versions for print, merchandise and slides
   - `favicon.svg` (simplified), `apple-touch-icon.png` (phone home screen), `og-image.png` (link previews); `favicon.ico` sits in the site root for browsers and tools that ask for it there
-  - On the site itself the mark is inline SVG in `partials/header.html` and `partials/footer.html`, so it follows the theme. All lettering is outlined from Rajdhani Bold.
+  - On the site itself the mark is inline SVG in `partials/header.html` and `partials/footer.html`, so it follows the theme.
 - `robots.txt`, `sitemap.xml` — Search engine hints.
 
 ### Design rules
 
-- **Colours:** orange = brand, buttons, links and headline numbers. Cyan = what ARES does (dust captured, ARES switched on). Icons and section labels stay neutral.
-- **Type:** page titles, buttons, nav and small labels in uppercase Rajdhani; section headings and card titles in normal case; body text in Manrope.
-- **Honesty:** every performance figure is a concept-stage model prediction, and the site says so near the numbers.
-- **Polish layer:** gradient edges and a cursor spotlight on cards, gradient headline numbers, pill section labels, a spec ticker on the home page and a reading-progress line in the header. All of it is in the "VISUAL POLISH LAYER" block near the end of `styles.css`.
-- **Phones (under 768px):** a bottom tab bar replaces the header links, card rows become swipeable (`snap-row` class), and the steps and roadmap become vertical timelines. Hidden pop-ups use `display: none`: anything invisible but still laid out past the screen edge makes phones zoom the whole page out.
-- **The technicalities section** always uses a dark palette, set by redefining the colour tokens on `.section--tech`.
-- **Print / Save as PDF:** a print stylesheet at the end of `styles.css` turns every page black on white, shows all technicalities tabs in full and hides navigation. Check it after big layout changes (browser print preview).
-- **Page transitions:** pages cross-fade in browsers that support view transitions; others simply load normally.
+- **Colours:** orange is the Aerovation brand, as on the original site: main buttons and the Contact pill (the orange gradient `--brand-grad`), active states, section labels, headline numbers and one accent phrase per big heading (`.t-brand`). Orange is also the colour of sand in the charts and the scene. Cyan = charge, what ARES-Core does. Everything else is neutral. No gradients on text or charts, and the orange glow appears only on hover.
+- **Type:** Manrope for headings and text; Rajdhani for instrument-style numbers; the system monospace for small labels and units.
+- **Numbers:** every figure comes from the ARES-Core physics proof (26 November 2026). Planning and nominal cases are always named.
+- **Phones (under 768px):** a bottom tab bar replaces the header links; the scene keeps working, with the captions under it.
+- **Scrolling:** on desktop the mouse wheel glides instead of jumping, and the scene's camera eases after the scroll. Touch screens, keyboards and reduced-motion users scroll natively.
+- **Motion:** the scene is the one big moving piece. Elsewhere: a one-time entrance on page heroes, charts that draw in once, and hover/press feedback on buttons and cards. Reduced-motion users get the same content with still frames.
+- **Print / Save as PDF:** a print stylesheet at the end of `styles.css` prints every page black on white with all chapters and tables shown.
 
 ---
 
@@ -68,10 +68,9 @@ Then open http://localhost:8080. (Opening the HTML files directly from disk will
 ## Common edits
 
 - **Team photos:** put them in `assets/img/team/` and follow the comment above the team list in `about.html` (each avatar's initial can be swapped for an `<img>`).
-- **Product render or prototype photo:** see the comment above the cassette figure in `ares.html`.
-- **Calculator numbers:** constants at the top of the "Dust budget calculator" block in `assets/js/main.js`; keep the tables in `ares.html` in step.
-- **Glossary terms:** copy an existing `<span class="term">…</span>` in `ares.html` and change the word and definition.
-- **Instagram:** when the account is live, see the comment above "Where we are" in `index.html`, then update `partials/footer.html` and `contact.html`, and run the build.
+- **New numbers from the model:** the home page facts and charts are in `index.html`; the per-phase capture values for the sand budget and the calculator's fit are at the top of their blocks in `assets/js/main.js`; the tables are in `ares.html`. Keep them in step.
+- **The scene:** camera positions per chapter are the `KEYS` list near the top of `assets/js/core-scene.js`; chapter text is in `index.html`.
+- **Instagram:** when the account is live, update `partials/footer.html` and `contact.html`, and run the build.
 - **Visitor statistics (optional):** a privacy-friendly service such as GoatCounter needs an account; once you have one, add its script tag to `partials/head.html` and run the build.
 
 ---

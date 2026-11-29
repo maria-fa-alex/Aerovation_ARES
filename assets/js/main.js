@@ -1,267 +1,342 @@
-/* Aerovation / ARES: shared site behaviour
-   Menu, theme toggle, header state, scroll reveals and the ARES dust budget calculator. */
+/* Aerovation / ARES-Core: shared site behaviour
+   Theme switch, header state, charts that draw in once, the sand budget switch,
+   the slit pass-rate calculator and the data page's section nav. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Theme ---------- */
+  /* ---------- Smooth wheel scrolling (mouse and trackpad on desktop) ----------
+     The wheel sets a target and the page glides to it. Keyboard, scrollbar, touch
+     and find-in-page scroll natively; any of them stops a glide in progress.
+     Off for touch screens and for reduced-motion users. Exposed as window.aresScroll
+     so the ARES-Core scene and in-page links can glide too. */
+  window.aresScroll = (function () {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduce || !fine || !window.requestAnimationFrame) return null;
+    var doc = document.documentElement;
+    var target = window.scrollY, cur = window.scrollY, gliding = false, last = 0, raf = 0;
+    function maxY() { return Math.max(0, doc.scrollHeight - window.innerHeight); }
+    function step(now) {
+      var dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      cur += (target - cur) * (1 - Math.exp(-dt * 9));
+      if (Math.abs(target - cur) < 0.5) cur = target;
+      window.scrollTo(0, cur);
+      if (cur !== target) raf = requestAnimationFrame(step);
+      else { gliding = false; raf = 0; }
+    }
+    function glide() {
+      if (gliding) return;
+      gliding = true; last = 0; cur = window.scrollY;
+      raf = requestAnimationFrame(step);
+    }
+    function to(y) { target = Math.max(0, Math.min(maxY(), y)); glide(); }
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0; gliding = false; target = cur = window.scrollY;
+    }
+    // A nested element that can still scroll this way keeps the wheel for itself.
+    function nestedCanScroll(el, dy) {
+      for (; el && el !== document.body && el !== doc; el = el.parentElement) {
+        if (el.scrollHeight <= el.clientHeight + 1) continue;
+        var oy = getComputedStyle(el).overflowY;
+        if (oy !== "auto" && oy !== "scroll") continue;
+        if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+      }
+      return false;
+    }
+    window.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || e.defaultPrevented) return;
+      var dy = e.deltaY;
+      if (Math.abs(e.deltaX) > Math.abs(dy)) return;
+      if (e.deltaMode === 1) dy *= 40; else if (e.deltaMode === 2) dy *= window.innerHeight;
+      if (nestedCanScroll(e.target, dy)) return;
+      e.preventDefault();
+      if (!gliding) target = cur = window.scrollY;
+      target = Math.max(0, Math.min(maxY(), target + dy));
+      glide();
+    }, { passive: false });
+    window.addEventListener("scroll", function () { if (!gliding) target = cur = window.scrollY; }, { passive: true });
+    window.addEventListener("keydown", function (e) {
+      if (gliding && /^(Arrow|Page|Home|End| |Tab)/.test(e.key)) stop();
+    });
+    window.addEventListener("pointerdown", function () { if (gliding) stop(); }, { passive: true });
+    window.addEventListener("resize", function () { target = Math.min(target, maxY()); });
+    return { to: to, stop: stop };
+  })();
+
+  // In-page links glide to their section (and still move focus there).
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || !window.aresScroll) return;
+    var id = a.getAttribute("href").slice(1);
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    var pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    window.aresScroll.to(el.getBoundingClientRect().top + window.scrollY - pad);
+    if (history.pushState) history.pushState(null, "", "#" + id);
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    el.focus({ preventScroll: true });
+  });
+
+  /* ---------- Theme: dark by default, light ("paper") on request ---------- */
   var themeBtn = document.getElementById("theme-toggle");
-
-  function effectiveTheme() {
-    var set = root.getAttribute("data-theme");
-    if (set) return set;
-    return darkQuery.matches ? "dark" : "light";
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  function isLight() { return root.getAttribute("data-theme") === "light"; }
+  function syncTheme() {
+    var light = isLight();
+    if (themeMeta) themeMeta.setAttribute("content", light ? "#f2f0eb" : "#07080b");
+    if (themeBtn) {
+      var label = light ? "Switch to dark mode" : "Switch to light mode";
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
+      themeBtn.setAttribute("aria-pressed", String(light));
+    }
   }
-
-  function updateThemeLabel() {
-    if (!themeBtn) return;
-    var next = effectiveTheme() === "dark" ? "light" : "dark";
-    var label = "Switch to " + next + " mode";
-    themeBtn.setAttribute("aria-label", label);
-    themeBtn.setAttribute("title", label);
-    themeBtn.setAttribute("data-tooltip", label);
-  }
-
-  function announceTheme() {
-    updateThemeLabel();
+  function switchTheme() {
+    var next = isLight() ? "dark" : "light";
+    if (next === "dark") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "light");
+    try { if (next === "dark") localStorage.removeItem("theme"); else localStorage.setItem("theme", "light"); } catch (e) { }
+    syncTheme();
     document.dispatchEvent(new CustomEvent("themechange"));
   }
-
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      var next = effectiveTheme() === "dark" ? "light" : "dark";
-      // If the choice matches the device setting, drop the override so the
-      // site keeps following the device from then on.
-      var device = darkQuery.matches ? "dark" : "light";
-      try {
-        if (next === device) {
-          root.removeAttribute("data-theme");
-          localStorage.removeItem("theme");
-        } else {
-          root.setAttribute("data-theme", next);
-          localStorage.setItem("theme", next);
-        }
-      } catch (e) {
-        root.setAttribute("data-theme", next);
-      }
-      announceTheme();
+      if (document.startViewTransition && !reduce) document.startViewTransition(switchTheme);
+      else switchTheme();
     });
   }
-  if (darkQuery.addEventListener) darkQuery.addEventListener("change", announceTheme);
-  updateThemeLabel();
+  syncTheme();
 
-  /* ---------- Header background & scroll hint on scroll ---------- */
+  /* ---------- Header: a soft backing once the page moves ---------- */
   var header = document.getElementById("site-header");
-  var scrollHint = document.querySelector(".scroll-hint");
-  var progress = document.getElementById("scroll-progress");
   var ticking = false;
   function onScroll() {
-    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
-    if (scrollHint) scrollHint.classList.toggle("is-hidden", window.scrollY > 48);
-    if (progress) {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
-    }
     ticking = false;
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 24);
   }
   window.addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
 
-  /* ---------- Scroll reveal ---------- */
-  var revealEls = document.querySelectorAll(".reveal, .step");
-  var vh = window.innerHeight || document.documentElement.clientHeight;
-  revealEls.forEach(function (el) {
-    var rect = el.getBoundingClientRect();
-    if (rect.top < vh * 0.95) {
-      el.classList.add("is-in");
-    }
-  });
-  root.classList.add("reveal-ready");
-  if ("IntersectionObserver" in window) {
+  /* ---------- Charts draw in once when they come into view ---------- */
+  var growEls = document.querySelectorAll(".grow");
+  if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
       });
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
-    revealEls.forEach(function (el) {
-      if (!el.classList.contains("is-in")) io.observe(el);
+    }, { threshold: 0.25 });
+    growEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.9 && r.bottom > 0) el.classList.add("is-in");
+      else io.observe(el);
     });
   } else {
-    revealEls.forEach(function (el) { el.classList.add("is-in"); });
+    growEls.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ---------- Dust budget calculator (ares.html) ----------
-     Per engine, per flight, from the concept screening model at 20 min taxi
-     and 0.3 mg/m3: idle-phase core dust 9.75 g without ARES, 0.85 g with ARES
-     (2.35 g derated x0.5); take-off/landing 3.08 g either way (cassette stowed).
-     These reproduce the published 12.8 g -> 3.9 g (-69%) and -58% derated. */
-  var calcForm = document.getElementById("calc-form");
-  if (calcForm) {
-    var BASE_MIN = 20, IDLE_NO = 9.75, IDLE_NOM = 0.85, IDLE_DER = 2.35, POWER = 3.08;
-    var el = function (id) { return document.getElementById(id); };
-    var taxi = el("calc-taxi");
-
-    var fmt = function (g) { return (g >= 100 ? Math.round(g) : g.toFixed(1)) + "g"; };
-
-    var renderCalc = function () {
-      var minutes = Number(taxi.value);
-      var dust = Number(calcForm.querySelector('input[name="calc-dust"]:checked').value);
-      var derated = calcForm.querySelector('input[name="calc-perf"]:checked').value === "derated";
-      var k = minutes / BASE_MIN;
-      var idleNo = IDLE_NO * k * dust;
-      var idleWith = (derated ? IDLE_DER : IDLE_NOM) * k * dust;
-      var power = POWER * dust;
-      var totalNo = idleNo + power;
-      var totalWith = idleWith + power;
-      var pct = Math.round((1 - totalWith / totalNo) * 100);
-
-      el("calc-taxi-out").textContent = minutes + " min";
-      el("calc-pct").textContent = "−" + pct + "%";
-      el("calc-no").textContent = fmt(totalNo);
-      el("calc-with").textContent = fmt(totalWith);
-      el("calc-no-idle").style.width = (idleNo / totalNo * 100) + "%";
-      el("calc-no-power").style.width = (power / totalNo * 100) + "%";
-      el("calc-with-idle").style.width = (idleWith / totalNo * 100) + "%";
-      el("calc-with-captured").style.width = ((idleNo - idleWith) / totalNo * 100) + "%";
-      el("calc-with-power").style.width = (power / totalNo * 100) + "%";
+  /* ---------- Flight sand budget: planning or nominal case (index.html) ----------
+     Sand into the core per dusty flight, per engine, and the share ARES-Core removes
+     in each phase for 3 um fragmented sand (ARES-Core physics proof, 26 Nov 2026). */
+  var budget = document.querySelector("[data-budget]");
+  if (budget) {
+    var PHASES = { idle: 10.1, takeoff: 4.5, climb: 9.5 };
+    var CAPTURE = {
+      planning: { idle: 0.412, takeoff: 0.696, climb: 0.691, total: "10.2", pct: "57.5" },
+      nominal: { idle: 0.882, takeoff: 0.95, climb: 0.95, total: "1.9", pct: "92.1" }
     };
+    var MAX = 10.1;
+    var renderBudget = function () {
+      var picked = budget.querySelector('input[name="budget-case"]:checked');
+      var c = CAPTURE[picked ? picked.value : "planning"];
+      Object.keys(PHASES).forEach(function (k) {
+        var row = budget.querySelector('[data-phase="' + k + '"]');
+        if (!row) return;
+        var thru = PHASES[k] * (1 - c[k]);
+        row.style.setProperty("--in", (PHASES[k] / MAX * 100) + "%");
+        row.style.setProperty("--thru", (thru / MAX * 100) + "%");
+        row.querySelector("[data-thru]").textContent = thru.toFixed(1) + " g";
+        row.querySelector("[data-pct]").textContent = Math.round(c[k] * 100) + "% removed";
+      });
+      var t = budget.querySelector("[data-total]");
+      if (t) t.textContent = c.total + " g";
+      var p = budget.querySelector("[data-total-pct]");
+      if (p) p.textContent = c.pct + "% removed";
+    };
+    budget.addEventListener("change", renderBudget);
+    renderBudget();
+  }
 
-    calcForm.addEventListener("input", renderCalc);
-    calcForm.addEventListener("change", renderCalc);
+  /* ---------- Slit pass-rate calculator (ares.html) ----------
+     Flight-total removal in the model is close to proportional to the slit pass
+     rate e: planning case 38% at e 0.5, 46% at 0.6, 57.5% at 0.75 and 69% at 0.9
+     (k = 0.767); nominal case 92.1% at e 0.95 (k = 0.9695). About 24 g of sand
+     reaches the combustor on a dusty flight without ARES-Core. */
+  var calc = document.getElementById("calc");
+  if (calc) {
+    var eps = document.getElementById("calc-eps");
+    var K = { planning: 0.767, nominal: 0.9695 };
+    var SAND = 24.0;
+    var $ = function (id) { return document.getElementById(id); };
+    var renderCalc = function () {
+      var e = Number(eps.value) / 100;
+      var picked = calc.querySelector('input[name="calc-case"]:checked');
+      var k = K[picked ? picked.value : "planning"];
+      var removed = Math.min(0.99, k * e);
+      var thru = SAND * (1 - removed);
+      var lo = Number(eps.min), hi = Number(eps.max);
+      eps.style.setProperty("--pct", ((Number(eps.value) - lo) / (hi - lo) * 100) + "%");
+      $("calc-eps-out").textContent = e.toFixed(2);
+      $("calc-pct").textContent = (removed * 100).toFixed(1) + "%";
+      $("calc-thru").textContent = thru.toFixed(1) + " g";
+      $("calc-out").textContent = (SAND - thru).toFixed(1) + " g";
+      $("calc-bar-thru").style.width = (thru / SAND * 100) + "%";
+      $("calc-bar-out").style.width = ((SAND - thru) / SAND * 100) + "%";
+    };
+    // Picking a case also sets the slit pass rate that case assumes.
+    calc.querySelectorAll('input[name="calc-case"]').forEach(function (r) {
+      r.addEventListener("change", function () { eps.value = r.value === "nominal" ? 95 : 75; });
+    });
+    calc.addEventListener("input", renderCalc);
+    calc.addEventListener("change", renderCalc);
     renderCalc();
   }
 
-  /* ---------- Sticky sub-nav: highlight the section in view (ares.html) ---------- */
+  /* ---------- Data page section nav: highlight the section in view ---------- */
   var subnav = document.querySelector(".subnav");
   if (subnav && "IntersectionObserver" in window) {
     var links = Array.prototype.slice.call(subnav.querySelectorAll('a[href^="#"]'));
     var targets = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
-    var visible = {};
+    var seen = {};
     var setActive = function () {
-      // The last linked target (in page order) in the reading band wins, so a
-      // block nested inside a section (the calculator) beats its parent.
-      var current = null;
-      for (var i = 0; i < targets.length; i++) {
-        if (targets[i] && visible[targets[i].id]) current = links[i];
-      }
+      var cur = null;
+      for (var i = 0; i < targets.length; i++) if (targets[i] && seen[targets[i].id]) cur = links[i];
       links.forEach(function (a) {
-        var on = a === current;
+        var on = a === cur;
         a.classList.toggle("is-active", on);
         if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      if (current) {
-        var bar = current.parentElement;
-        var left = current.offsetLeft - (bar.clientWidth - current.offsetWidth) / 2;
-        bar.scrollTo({ left: left, behavior: "smooth" });
+      if (cur) {
+        var bar = cur.parentElement;
+        bar.scrollTo({ left: cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
       }
     };
-    var navObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    var navIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
       setActive();
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    targets.forEach(function (t) { if (t) navObserver.observe(t); });
+    }, { rootMargin: "-25% 0px -65% 0px" });
+    targets.forEach(function (t) { if (t) navIO.observe(t); });
   }
 
-  /* ---------- Glossary pop-ups: keep them inside the screen ---------- */
+  /* ---------- Segmented switches: one highlight slides to the chosen option ---------- */
+  document.querySelectorAll(".seg").forEach(function (seg) {
+    var thumb = document.createElement("span");
+    thumb.className = "seg-thumb";
+    thumb.setAttribute("aria-hidden", "true");
+    seg.insertBefore(thumb, seg.firstChild);
+    seg.classList.add("has-thumb");
+    var place = function (animate) {
+      var input = seg.querySelector("input:checked");
+      var label = input && seg.querySelector('label[for="' + input.id + '"]');
+      if (!label) return;
+      if (!animate) thumb.style.transition = "none";
+      thumb.style.width = label.offsetWidth + "px";
+      thumb.style.height = label.offsetHeight + "px";
+      thumb.style.transform = "translate(" + label.offsetLeft + "px," + label.offsetTop + "px)";
+      if (!animate) { void thumb.offsetWidth; thumb.style.transition = ""; }
+    };
+    seg.addEventListener("change", function () { place(true); });
+    if ("ResizeObserver" in window) new ResizeObserver(function () { place(false); }).observe(seg);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(false); });
+    place(false);
+  });
+
+  /* ---------- Copy the email address ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    var label = btn.querySelector(".copy-label");
+    var status = btn.parentElement.querySelector(".copy-status");
+    var timer = 0;
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      var done = function (ok) {
+        btn.classList.toggle("is-copied", ok);
+        if (label) label.textContent = ok ? "Copied" : "Copy";
+        if (status) status.textContent = ok ? "Email address copied" : "Copying failed. The address is " + text;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove("is-copied");
+          if (label) label.textContent = "Copy";
+          if (status) status.textContent = "";
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else done(false);
+    });
+  });
+
+  /* ---------- Numbers that roll into place once (odometer) ----------
+     The real number stays in the page for screen readers; the rolling digits are
+     a picture of it. Skipped for reduced-motion users. */
+  var rollEls = document.querySelectorAll("[data-roll]");
+  if (rollEls.length && "IntersectionObserver" in window && !reduce) {
+    rollEls.forEach(function (el) {
+      var node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var text = node.nodeValue;
+      var vis = document.createElement("span");
+      vis.className = "odo-row";
+      vis.setAttribute("aria-hidden", "true");
+      var i = 0;
+      text.split("").forEach(function (ch) {
+        if (/\d/.test(ch)) {
+          var col = document.createElement("span");
+          col.className = "odo";
+          col.style.setProperty("--d", ch);
+          col.style.setProperty("--i", i++);
+          var strip = '<span class="odo-ghost">' + ch + '</span><span class="odo-strip">';
+          for (var n = 0; n <= 9; n++) strip += "<span>" + n + "</span>";
+          col.innerHTML = strip + "</span>";
+          vis.appendChild(col);
+        } else {
+          vis.appendChild(document.createTextNode(ch));
+        }
+      });
+      var sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      sr.textContent = text;
+      el.replaceChild(vis, node);
+      el.insertBefore(sr, vis);
+    });
+    var rollIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-rolled"); rollIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    rollEls.forEach(function (el) { rollIO.observe(el); });
+  }
+
+  /* ---------- Section drawing on the data page: still grains for reduced motion ---------- */
+  if (reduce) document.querySelectorAll("svg.gap-fig").forEach(function (svg) { if (svg.pauseAnimations) svg.pauseAnimations(); });
+
+  /* ---------- Glossary pop-ups stay inside the screen ---------- */
   document.querySelectorAll(".term").forEach(function (term) {
     var def = term.querySelector(".term-def");
     if (!def) return;
     var place = function () {
       def.style.setProperty("--shift", "0px");
-      var r = def.getBoundingClientRect();
-      var gutter = 12, shift = 0;
-      // Measure as if centred (the hidden state is offset 4px vertically only).
-      if (r.left < gutter) shift = gutter - r.left;
-      else if (r.right > window.innerWidth - gutter) shift = window.innerWidth - gutter - r.right;
+      var r = def.getBoundingClientRect(), g = 12, shift = 0;
+      if (r.left < g) shift = g - r.left;
+      else if (r.right > window.innerWidth - g) shift = window.innerWidth - g - r.right;
       def.style.setProperty("--shift", shift + "px");
     };
     term.addEventListener("mouseenter", place);
     term.addEventListener("focus", place);
   });
-
-  /* ---------- Card spotlight: a soft glow follows the cursor (mouse only) ---------- */
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    var glowSel = ".card, .diagram-card, .metric, .roadmap li, .cta-band";
-    var lastGlow = null;
-    document.addEventListener("pointermove", function (e) {
-      var el = e.target.closest ? e.target.closest(glowSel) : null;
-      if (lastGlow && lastGlow !== el) {
-        lastGlow.style.removeProperty("--mx");
-        lastGlow.style.removeProperty("--my");
-      }
-      lastGlow = el;
-      if (!el) return;
-      var r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      el.style.setProperty("--my", (e.clientY - r.top) + "px");
-    }, { passive: true });
-  }
-
-  /* ---------- Tabs (The technicalities, ares.html) ---------- */
-  document.querySelectorAll("[data-tabs]").forEach(function (box) {
-    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
-    var select = function (tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener("click", function () { select(tab, false); });
-      tab.addEventListener("keydown", function (e) {
-        var next = null;
-        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
-        else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
-        else if (e.key === "Home") next = tabs[0];
-        else if (e.key === "End") next = tabs[tabs.length - 1];
-        if (next) { e.preventDefault(); select(next, true); }
-      });
-    });
-    box.classList.add("tabs-ready");
-    select(tabs[0], false);
-  });
-
-  /* ---------- Count-up for key figures ([data-count] on the element) ----------
-     The final value is already in the HTML; this only animates up to it once,
-     when the figure scrolls into view. Skipped for reduced-motion users. */
-  var counters = document.querySelectorAll("[data-count]");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
-    var runCount = function (el) {
-      var target = el.getAttribute("data-count");
-      var decimals = (target.split(".")[1] || "").length;
-      var end = parseFloat(target);
-      var node = el.firstChild;
-      if (!node || node.nodeType !== 3 || node.nodeValue.indexOf(target) === -1) return;
-      var template = node.nodeValue;
-      var start = performance.now(), duration = 1100;
-      var tick = function (now) {
-        var t = Math.min(1, (now - start) / duration);
-        var eased = 1 - Math.pow(1 - t, 3);
-        node.nodeValue = template.replace(target, (end * eased).toFixed(decimals));
-        if (t < 1) requestAnimationFrame(tick);
-        else node.nodeValue = template;
-      };
-      requestAnimationFrame(tick);
-    };
-    var countObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          runCount(entry.target);
-          countObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { countObserver.observe(el); });
-  }
 })();

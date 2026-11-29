@@ -11,6 +11,8 @@ never hand-edit inside them. The script also:
   * stamps CSS/JS links with a short content hash (?v=...), so browsers
     re-download them only when they actually change
   * fills in {{updated}} with the current month for the footer
+  * stamps the stylesheet and script links in 404.html (which has no partials,
+    because it uses root paths) with the same hashes
 
 Plain HTML stays the source of truth: GitHub Pages serves the files as they are.
 """
@@ -67,6 +69,22 @@ def build_page(page):
         print(f"unchanged {page}")
 
 
+def stamp_404():
+    path = ROOT / "404.html"
+    html = path.read_text(encoding="utf-8")
+    new = re.sub(
+        r'/(assets/(?:css|js)/[\w-]+\.(?:css|js))\?v=[\w]+',
+        lambda m: f"/{m.group(1)}?v={file_hash(m.group(1))}",
+        html,
+    )
+    if new != html:
+        path.write_text(new, encoding="utf-8", newline="\n")
+        print("updated 404.html")
+    else:
+        print("unchanged 404.html")
+
+
 if __name__ == "__main__":
     for p in PAGES:
         build_page(p)
+    stamp_404()

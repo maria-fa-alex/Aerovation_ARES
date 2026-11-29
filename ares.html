@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" class="has-subnav">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ARES | Aerospace Residue Elimination Service | Aerovation</title>
-  <meta name="description" content="ARES is a ground-mode electrostatic dust-capture cassette fitted in the core inlet of an airliner turbofan, paired with a dust-exposure monitor and post-landing wash.">
-  <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="ARES | Aerovation">
-  <meta property="og:description" content="Protecting aircraft engines from fine desert dust. Less contamination - more elevation.">
+  <title>ARES-Core technical data | Aerovation</title>
+  <meta name="description"
+    content="The physics proof behind ARES-Core: sparking margins, charging, drift and capture, pressure loss, mass, power and money, for a Trent 1000 HP compressor exit on a 45 °C hot-day take-off.">
+  <meta property="og:title" content="ARES-Core technical data | Aerovation">
+  <meta property="og:description" content="Fields 4 to 5× below sparking, every grain charged to about half its maximum, 0.16% pressure loss, 129 kg, 19 kW.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aerovation.uk/ares.html">
   <meta property="og:site_name" content="Aerovation">
@@ -19,50 +19,46 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://aerovation.uk/ares.html">
   <!-- @include head -->
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080b">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function () { var d = document.documentElement; d.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) d.setAttribute("data-theme", t); } catch (e) { } })();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=e89ee2a7">
+  <link rel="preload" href="assets/fonts/rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function () { var d = document.documentElement; d.classList.add("js"); try { if (localStorage.getItem("theme") === "light") { d.setAttribute("data-theme", "light"); document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f2f0eb"); } } catch (e) { } })();</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=d8657c70">
   <!-- @end head -->
 </head>
+
 <body>
   <!-- @include header -->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Aerovation home">
-        <svg class="brand-mark" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/></svg>
-        <span>Aerovation</span>
-      </a>
-      <nav class="header-nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="ares.html" aria-current="page">ARES</a>
-        <a href="about.html">About us</a>
-        <a href="contact.html" class="nav-cta">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme" data-tooltip="Switch colour theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
-      </div>
-    </div>
-    <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
+    <a href="index.html" class="brand" aria-label="Aerovation home">
+      <svg class="brand-mark" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/></svg>
+      <span class="brand-text"><span class="brand-name">Aerovation</span><span class="brand-role">ARES-Core · Conrad Challenge</span></span>
+    </a>
+    <nav class="pills" aria-label="Primary">
+      <a class="pill" href="ares.html" aria-current="page">ARES-Core data</a>
+      <a class="pill" href="about.html">Team</a>
+      <a class="pill pill--solid" href="contact.html">Contact</a>
+      <button class="pill pill--icon theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
   </header>
 
-  <!-- Phones: app-style tab bar (hidden from 768px up, where the header links show) -->
+  <!-- Phones: app-style tab bar (the header links hide below 768px) -->
   <nav class="tabbar" aria-label="Primary">
     <a href="index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
       <span>Home</span>
     </a>
     <a href="ares.html" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C12 6.8 14.2 4.3 15.8 3.3"/><path d="M13.9 13.1C16.5 14.6 17.5 17.8 17.4 19.7"/><path d="M10.1 13.1C7.5 14.6 4.2 13.9 2.6 12.9"/></svg>
-      <span>ARES</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.8"/></svg>
+      <span>Data</span>
     </a>
     <a href="about.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17" cy="8.5" r="2.8"/><path d="M17.5 14c2.4.3 4 2.3 4 5.5"/></svg>
@@ -76,754 +72,576 @@
   <!-- @end header -->
 
   <main id="main">
-    <!-- ===== Product hero ===== -->
+    <!-- ===== Hero ===== -->
     <section class="page-hero" aria-labelledby="ares-title">
-      <div class="container split">
-        <div>
-          <p class="eyebrow reveal">The product</p>
-          <h1 id="ares-title" class="reveal" style="--d:1"><span class="text-grad">ARES</span></h1>
-          <p class="subtitle reveal" style="--d:2">Aerospace Residue Elimination Service</p>
-          <p class="lead reveal" style="--d:3">A ground-mode electrostatic dust-capture cassette fitted in the core inlet of an airliner turbofan, paired with a dust-exposure monitor and a post-landing wash. By treating the core stream at taxi and idle across 5mm-pitch micro-gap channels — and stowing in flight — ARES cuts predicted core dust per flight by ~69%.</p>
-          <div class="btn-row reveal" style="--d:4">
-            <a href="#how" class="btn btn--primary" id="ares-cta-how">How it works
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-            </a>
-            <a href="#physics" class="btn" id="ares-cta-physics">Physics &amp; sizing</a>
-          </div>
+      <div class="page-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 900 700" fill="none" stroke="currentColor" stroke-width="1">
+          <g transform="translate(470 350) rotate(-12)">
+            <ellipse rx="400" ry="300" stroke-width="1.6"/><ellipse rx="384" ry="288"/><ellipse rx="368" ry="276"/><ellipse rx="352" ry="264"/><ellipse rx="336" ry="252"/><ellipse rx="320" ry="240"/><ellipse rx="304" ry="228"/><ellipse rx="288" ry="216"/><ellipse rx="272" ry="204"/><ellipse rx="256" ry="192"/><ellipse rx="240" ry="180"/><ellipse rx="224" ry="168"/><ellipse rx="208" ry="156" stroke-width="1.6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wrap" data-enter>
+        <h1 id="ares-title">ARES-Core <span class="t-brand">technical data</span></h1>
+        <p class="lede">Our physics proof of 26 November 2026, for a Trent 1000 on a 45 °C hot-day take-off unless stated. They show it works at the HP compressor exit. The one number physics cannot settle is the slit pass rate, which needs the bench test.</p>
+        <div class="btn-row">
+          <a href="#calc" class="btn btn--primary" id="ares-cta-calc">Try the slit calculator
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="contact.html" class="btn" id="ares-cta-partner">Partner with us</a>
         </div>
-        <!-- Cassette geometry diagram (schematic). Swap for a CAD render / prototype photo when you have one:
-             replace the <svg> inside this figure with
-             <img src="assets/img/ares-product.jpg" alt="Describe the render"> (styled by .diagram-card img) -->
-        <figure class="diagram-card reveal" style="--d:2">
-          <svg class="diagram diagram--compact" viewBox="0 0 660 350" role="img" aria-labelledby="cassette-fig-title cassette-fig-desc">
-            <title id="cassette-fig-title">ARES cassette geometry</title>
-            <desc id="cassette-fig-desc">Left: end view of the core inlet showing concentric collector foils with corona wires between them. Right: one 5mm channel in section; a charged dust grain entering with the flow is driven 2.5mm by a 1MV/m field onto the grounded collector wall within the 0.40m channel length.</desc>
-            <defs>
-              <marker id="dg-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-fill-muted" d="M0 0 10 5 0 10z"/></marker>
-              <marker id="dg-arrow-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-fill-accent" d="M0 0 10 5 0 10z"/></marker>
-            </defs>
-            <!-- Panel A: end view -->
-            <text class="dg-label dg-strong" x="150" y="22" text-anchor="middle">End view · 36 channels</text>
-            <g transform="translate(150 170)">
-              <circle class="dg-plate-ring" r="130"/><circle class="dg-wire-ring" r="126.7"/><circle class="dg-plate-ring" r="123.3"/><circle class="dg-wire-ring" r="120"/>
-              <circle class="dg-plate-ring" r="116.7"/><circle class="dg-wire-ring" r="113.3"/><circle class="dg-plate-ring" r="110"/><circle class="dg-wire-ring" r="106.7"/>
-              <circle class="dg-plate-ring" r="103.3"/><circle class="dg-wire-ring" r="100"/><circle class="dg-plate-ring" r="96.7"/><circle class="dg-wire-ring" r="93.3"/>
-              <circle class="dg-plate-ring" r="90"/>
-              <circle class="dg-core" r="84"/>
-              <text class="dg-label" y="-6" text-anchor="middle">engine axis</text>
-              <text class="dg-small" y="16" text-anchor="middle">r 0.42–0.60m</text>
-            </g>
-            <g transform="translate(330 322)">
-              <line class="dg-plate-line" x1="0" y1="-5" x2="24" y2="-5"/><text class="dg-small" x="32" y="0">collector foil (grounded)</text>
-            </g>
-            <g transform="translate(330 346)">
-              <line class="dg-wire-line" x1="0" y1="-5" x2="24" y2="-5"/><text class="dg-small" x="32" y="0">corona wire (high voltage)</text>
-            </g>
-            <!-- Panel B: one channel in section -->
-            <text class="dg-label dg-strong" x="495" y="22" text-anchor="middle">One channel in section</text>
-            <line class="dg-dim" x1="370" y1="62" x2="620" y2="62" marker-start="url(#dg-arrow)" marker-end="url(#dg-arrow)"/>
-            <text class="dg-small" x="495" y="54" text-anchor="middle">L = 0.40m · ~7ms at idle</text>
-            <rect class="dg-plate" x="370" y="96" width="250" height="7" rx="2"/>
-            <rect class="dg-plate" x="370" y="237" width="250" height="7" rx="2"/>
-            <line class="dg-wire-line" x1="370" y1="170" x2="620" y2="170"/>
-            <text class="dg-small dg-accent" x="616" y="162" text-anchor="end">25μm wire</text>
-            <line class="dg-flow" x1="320" y1="130" x2="360" y2="130" marker-end="url(#dg-arrow)"/>
-            <line class="dg-flow" x1="320" y1="170" x2="360" y2="170" marker-end="url(#dg-arrow)"/>
-            <line class="dg-flow" x1="320" y1="210" x2="360" y2="210" marker-end="url(#dg-arrow)"/>
-            <line class="dg-field" x1="455" y1="176" x2="455" y2="228" marker-end="url(#dg-arrow-acc)"/>
-            <text class="dg-small dg-accent" x="462" y="206">E = 1MV/m</text>
-            <path class="dg-path" d="M382 150 Q470 156 598 236"/>
-            <circle class="dg-grain" cx="382" cy="150" r="5"/>
-            <text class="dg-small" x="378" y="127">charged grain</text>
-            <line class="dg-dim" x1="640" y1="172" x2="640" y2="236" marker-start="url(#dg-arrow)" marker-end="url(#dg-arrow)"/>
-            <text class="dg-small" x="320" y="270">flow · 55m/s at idle</text>
-            <text class="dg-small" x="646" y="270" text-anchor="end">s = 2.5mm</text>
-          </svg>
-          <figcaption>Cassette geometry (schematic, not to scale). Grains only need to drift 2.5mm, so a 2.5kV supply is enough to make electrostatics win.</figcaption>
-        </figure>
+        <dl class="at-glance">
+          <div><dt>Sparking margin</dt><dd>4–5×</dd></div>
+          <div><dt>Charge per grain</dt><dd>51–61<small>% of max</small></dd></div>
+          <div><dt>Distance to the wall</dt><dd>5–17<small>mm</small></dd></div>
+          <div><dt>Pressure loss</dt><dd>0.16<small>%</small></dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- ===== In-page navigation (sticky; active link set in main.js) ===== -->
     <nav class="subnav" aria-label="On this page">
-      <div class="container subnav-inner">
-        <a href="#problem">Problem</a>
-        <a href="#how">How it works</a>
-        <a href="#physics">Numbers</a>
-        <a href="#calc">Calculator</a>
-        <a href="#technical">Technicalities</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#challenges">Challenges</a>
-        <a href="#market">Market</a>
+      <div class="wrap subnav-inner">
+        <a href="#design">Design</a>
+        <a href="#air">Air</a>
+        <a href="#sparking">Sparking</a>
+        <a href="#charging">Charging</a>
+        <a href="#drift">Drift</a>
+        <a href="#capture">Capture</a>
+        <a href="#pressure">Pressure</a>
+        <a href="#mass">Mass</a>
+        <a href="#power">Power</a>
+        <a href="#checks">Checks</a>
+        <a href="#proof">Proof</a>
+        <a href="#money">Money</a>
       </div>
     </nav>
 
-    <!-- ===== The problem ===== -->
-    <section class="section section--alt" id="problem" aria-labelledby="problem-title">
-      <div class="container split">
-        <div class="reveal">
-          <p class="eyebrow"><span class="eyebrow-num">01</span>The problem</p>
-          <h2 id="problem-title">Fine dust follows the streamlines</h2>
-          <p class="lead">A particle's relaxation time scales with diameter squared (<code class="code-inline">τ_p ∝ d²</code>), so a 1μm grain is ~100× more streamline-following than a 10μm grain (9μs vs 777μs).</p>
-          <p class="lead">At take-off power, the fan's own centrifugal swirl removes most grains above ~10μm, but almost nothing below 5μm — and at taxi/idle swirl is ~5× weaker still (only 2.8% removal at 5μm). In our dusty-day budget (0.3mg/m³), 20 minutes of taxi/idle puts ~9.8g of dust into each engine core against ~3.1g during take-off and landing roll.</p>
+    <!-- ===== Design at a glance ===== -->
+    <section class="doc-section" id="design" aria-labelledby="design-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>01</b> Design</p>
+          <h2 id="design-title">Design at a glance</h2>
+          <p class="lede">A 14 cm ring of thin metal sheets that treats all the core air, between the HP compressor outlet guide vanes and the combustor dump.</p>
         </div>
-        <div class="callout reveal" style="--d:1">
-          <span class="stat-value text-grad">9.8<span class="stat-unit">g</span> vs 3.1<span class="stat-unit">g</span></span>
-          <p>Core dust ingested per flight during taxi/idle (1,200s) versus take-off and landing power (90s) on a 0.3mg/m³ dusty day. Ground idle is where the fine-dust dose enters the core.</p>
+        <div class="doc-body">
+          <div class="panel gap-scroll">
+            <svg class="gap-fig" viewBox="0 0 720 300" role="img" aria-labelledby="gf-title gf-desc">
+              <title id="gf-title">One push gap in section</title>
+              <desc id="gf-desc">A high-voltage sheet at the top faces a hollow slotted earthed sheet at the bottom, 2 mm apart. Air flows left to right. A charged sand grain drifts down across the gap, passes through a 0.5 mm slit and is carried away along the plenum inside the earthed sheet.</desc>
+              <defs>
+                <marker id="gf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="currentColor" style="color:var(--charge)"/></marker>
+              </defs>
+              <rect class="hv" x="40" y="58" width="640" height="10" rx="3"/>
+              <g>
+                <rect class="earth" x="40" y="196" width="640" height="6"/>
+                <rect class="slit" x="150" y="195" width="12" height="8"/><rect class="slit" x="210" y="195" width="12" height="8"/><rect class="slit" x="270" y="195" width="12" height="8"/><rect class="slit" x="330" y="195" width="12" height="8"/><rect class="slit" x="390" y="195" width="12" height="8"/><rect class="slit" x="450" y="195" width="12" height="8"/><rect class="slit" x="510" y="195" width="12" height="8"/><rect class="slit" x="570" y="195" width="12" height="8"/><rect class="slit" x="630" y="195" width="12" height="8"/>
+                <rect class="plenum" x="40" y="202" width="640" height="34"/>
+                <rect class="earth" x="40" y="236" width="640" height="6"/>
+              </g>
+              <path class="flow" d="M40 100H680M40 132H680M40 164H680"/>
+              <line class="field" x1="110" y1="74" x2="110" y2="186"/><line class="field" x1="230" y1="74" x2="230" y2="186"/><line class="field" x1="490" y1="74" x2="490" y2="186"/><line class="field" x1="610" y1="74" x2="610" y2="186"/>
+              <path class="path" d="M40 104 C 150 110, 240 150, 276 199 L 284 219 C 330 222, 520 219, 680 219"/>
+              <circle class="grain" cx="40" cy="104" r="5"/>
+              <circle class="grain-c moving" r="5"><animateMotion dur="3.4s" repeatCount="indefinite" path="M40 104 C 150 110, 240 150, 276 199 L 284 219 C 330 222, 520 219, 680 219"/></circle>
+              <circle class="grain-c moving" r="4"><animateMotion dur="3.4s" begin="-1.1s" repeatCount="indefinite" path="M40 140 C 120 150, 170 175, 206 199 L 214 219 C 300 222, 520 219, 680 219"/></circle>
+              <circle class="grain-c moving" r="3"><animateMotion dur="3.4s" begin="-2.3s" repeatCount="indefinite" path="M40 170 C 90 176, 140 186, 152 199 L 156 219 C 260 222, 520 219, 680 219"/></circle>
+              <text class="t-strong" x="40" y="44">HV sheet · 14 kV</text>
+              <text x="690" y="132" text-anchor="end" class="t-strong">2 mm gap · 7 MV/m</text>
+              <text x="40" y="270">Slotted earthed sheet: 0.5 mm slits, 30% open</text>
+              <text x="680" y="292" text-anchor="end">Hollow plenum → 0.1% dump flow</text>
+              <text x="40" y="90">Air · 20 m/s</text>
+            </svg>
+          </div>
+          <dl class="spec-list">
+            <div><dt>Location</dt><dd>HP compressor OGVs to combustor dump, replacing the pre-diffuser</dd></div>
+            <div><dt>Air treated</dt><dd>All core air: 111.6 kg/s at take-off</dd></div>
+            <div><dt>Length</dt><dd>14 cm: 6 cm charge + 8 cm push</dd></div>
+            <div><dt>Layout</dt><dd>About 75 nested 2 mm ring gaps, mean radius 0.40 m (assumed)</dd></div>
+            <div><dt>Air speed in channels</dt><dd>20 m/s</dd></div>
+            <div><dt>Charging channels</dt><dd>8 mm wide, toothed emitter edge down the centre, 0.1 mm tip radius</dd></div>
+            <div><dt>Charging voltage</dt><dd>33.7 kV</dd></div>
+            <div><dt>Push gap</dt><dd>2 mm, HV sheet opposite an earthed slotted sheet</dd></div>
+            <div><dt>Push voltage and field</dt><dd>14.0 kV, 7.0 MV/m</dd></div>
+            <div><dt>Slits</dt><dd>0.5 mm wide, 30% open, into a hollow plenum</dd></div>
+            <div><dt>Dump flow</dt><dd>0.1% of core air (0.11 kg/s) to the IP8 bleed ducts, then the bypass</dd></div>
+            <div><dt>Control</dt><dd>ARES-Sense dust sensor; on only in dust below 20,000 ft</dd></div>
+            <div><dt>Sheets</dt><dd>0.3 mm nickel superalloy, rated for 760 °C</dd></div>
+            <div><dt>Insulators</dt><dd>Alumina</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- ===== Alternatives ===== -->
-    <section class="section" aria-labelledby="alt-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">02</span>Today's approach</p>
-          <h2 id="alt-title">Why current answers fall short</h2>
-          <p>Operators manage dust with a mix of avoidance, coatings and repair — and naive full-inlet electrostatics cannot bridge a 1.4m nacelle radius at airliner flow speeds.</p>
+    <!-- ===== Air conditions ===== -->
+    <section class="doc-section" id="air" aria-labelledby="air-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>02</b> Air</p>
+          <h2 id="air-title">Air where it works</h2>
+          <p class="lede">Hot and very dense. Density is what makes the design possible. Conditions come from a cycle model: IP pressure ratio 5.5, HP pressure ratio 6.5, efficiency 0.89.</p>
         </div>
-        <div class="alt-list">
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Naive full-inlet electrostatics</h3>
-            <p>Fails by ~650×: steering a 5μm grain to the wall of a 1.4m inlet in milliseconds needs ~93m/s of sideways drift, whereas a 300kV/m bulk field delivers ~0.14m/s.</p>
+        <div class="doc-body">
+          <div class="eq-grid">
+            <div class="panel eq">
+              <p class="eq-tag">Gas laws</p>
+              <p class="math"><var>ρ</var> = <span class="frac"><span><var>P</var></span><span><var>R</var> <var>T</var></span></span>,&ensp; <var>δ</var> = <span class="frac"><span><var>ρ</var></span><span>1.204 kg/m³</span></span></p>
+              <p>Viscosity follows Sutherland's law. The mean free path at take-off is 6.6 nm, so the slip correction is small: 1.008 for a 2 µm grain.</p>
+            </div>
+            <div class="panel eq">
+              <p class="eq-tag">Relative density at take-off</p>
+              <p class="math"><var>δ</var> = <span class="frac"><span>14.75</span><span>1.204</span></span> = <span class="res">12.25</span></p>
+              <p>At the intake on the same day δ is 0.92. Breakdown field, ion mobility and drift all follow from it.</p>
+            </div>
           </div>
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Fan swirl &amp; inertial splitters</h3>
-            <p>Centrifuge out coarse grains (&gt;10μm) at take-off power, but remove only 0.1–2.8% of 1–5μm dust at ground idle.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Phase</th><th class="n">Temperature</th><th class="n">Pressure</th><th class="n">Density</th><th class="n">δ</th><th class="n">Core flow</th><th class="n">Volume flow</th><th class="n">Channel speed</th></tr></thead>
+              <tbody>
+                <tr class="is-key"><th scope="row">Take-off (45 °C)</th><td class="n">1,036 K</td><td class="n">4,386 kPa</td><td class="n">14.75 kg/m³</td><td class="n">12.25</td><td class="n">111.6 kg/s</td><td class="n">7.56 m³/s</td><td class="n">20.0 m/s</td></tr>
+                <tr><th scope="row">Climb</th><td class="n">960 K</td><td class="n">3,466 kPa</td><td class="n">12.58 kg/m³</td><td class="n">10.45</td><td class="n">91.6 kg/s</td><td class="n">7.28 m³/s</td><td class="n">19.2 m/s</td></tr>
+                <tr><th scope="row">Idle and taxi</th><td class="n">545 K</td><td class="n">532 kPa</td><td class="n">3.40 kg/m³</td><td class="n">2.83</td><td class="n">34.0 kg/s</td><td class="n">10.0 m³/s</td><td class="n">26.5 m/s</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Dust forecasting &amp; scheduling</h3>
-            <p>Helps plan around severe dust events, but cannot avoid background dust or jet-wash re-suspension during taxi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Proof 1: sparking ===== -->
+    <section class="doc-section" id="sparking" aria-labelledby="spark-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>03</b> Proof 1</p>
+          <h2 id="spark-title">The electrics work without sparking</h2>
+          <p class="lede">Both stages run 4 to 5× below the sparking limit of the dense air, while the emitter tips still make corona.</p>
+        </div>
+        <div class="doc-body">
+          <div class="checks grow">
+            <div class="check"><h3>Corona at the tooth tips</h3><span class="check-m">1.2× above onset</span><div class="meter"><i style="--v:100%"></i><b style="--lim:83.4%"></b></div><p>33.7 kV applied against a 28.1 kV onset, which it must exceed.</p></div>
+            <div class="check"><h3>Charging channel, 4 mm tip to wall</h3><span class="check-m">4.0× below</span><div class="meter"><i style="--v:25%"></i></div><p>8.4 MV/m mean field against 33.6 MV/m breakdown.</p></div>
+            <div class="check"><h3>Push gap, 2 mm</h3><span class="check-m">5.0× below</span><div class="meter"><i style="--v:20%"></i></div><p>7.0 MV/m (14.0 kV) against 35.1 MV/m breakdown.</p></div>
+            <div class="check"><h3>Ion current density</h3><span class="check-m">3.5% of limit</span><div class="meter"><i style="--v:3.5%"></i></div><p>0.10 A/m² against a 2.88 A/m² space-charge limit.</p></div>
           </div>
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Protective coatings</h3>
-            <p>Slow blade erosion, but do not stop fine silicate dust from entering cooling passages and glazing hot-section surfaces.</p>
+          <div class="eq-grid">
+            <div class="panel eq">
+              <p class="eq-tag">Corona onset (Peek's law, tip radius 0.01 cm)</p>
+              <p class="math"><var>E</var><sub>c</sub> = 31 <var>δ</var> (1 + <span class="frac"><span>0.308</span><span>√(<var>δ</var> <var>r</var>)</span></span>) = <span class="res">714 kV/cm</span></p>
+              <p class="math"><var>V</var><sub>on</sub> = <var>E</var><sub>c</sub> <var>r</var> ln <span class="frac"><span><var>R</var><sub>eq</sub></span><span><var>r</var></span></span> = <span class="res">28.1 kV</span></p>
+              <p>R<sub>eq</sub> = 4g/π = 5.09 mm for a tip 4 mm from each wall. Running at 1.2 × V<sub>on</sub> = 33.7 kV gives steady corona.</p>
+            </div>
+            <div class="panel eq">
+              <p class="eq-tag">Breakdown of a uniform gap (Schumann-type fit, g in cm)</p>
+              <p class="math"><var>E</var><sub>bd</sub> = 24.36 <var>δ</var> + 6.72 √(<var>δ</var> / <var>g</var>)&ensp;kV/cm</p>
+              <p>The push field is set at a fifth of breakdown. Hot, dusty gas and sharp edges lower breakdown in practice, so this leaves room for them.</p>
+            </div>
           </div>
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Reactive washing &amp; repair</h3>
-            <p>Cleans or replaces hardware on fixed schedules or after <span class="term" tabindex="0">EGT<span class="term-def" role="tooltip"><span class="visually-hidden"> (</span>Exhaust gas temperature margin: how much hotter an engine can run before reaching its limit. Dust damage eats into it.<span class="visually-hidden">)</span></span></span> margin degrades, without per-flight exposure data.</p>
+          <div class="panel">
+            <h3>Why it can't work at the intake</h3>
+            <p>At the intake (45 °C, 1 atm, δ = 0.92) a 2 mm gap breaks down at only 3.7 MV/m, against 35.1 MV/m here. The force on a grain scales with the field squared, so the intake gives about 90× less push before any other effect.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== How it works ===== -->
-    <section class="section section--alt" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">03</span>How ARES works</p>
-          <h2 id="how-title">Shrink the distance, not just boost the field</h2>
-          <p>Instead of steering dust across the whole nacelle, ARES places a 36-channel, 5mm-pitch micro-gap cassette in the core inlet (10–15% of mass flow, 0.58m² annulus) where grains only need to drift 2.5mm to a collector wall.</p>
+    <!-- ===== Proof 2: charging ===== -->
+    <section class="doc-section" id="charging" aria-labelledby="charge-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>04</b> Proof 2</p>
+          <h2 id="charge-title">Every grain gets charged</h2>
+          <p class="lede">All core air passes the emitters. In the 3 ms each grain spends there it picks up 51 to 61% of the most charge it can hold: hundreds to hundreds of thousands of extra electrons.</p>
         </div>
-        <ol class="grid grid--4 steps">
-          <li class="step">
-            <span class="step-num">01</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
-            <h3>Corona charge</h3>
-            <p>25μm <span class="term" tabindex="0">corona<span class="term-def" role="tooltip"><span class="visually-hidden"> (</span>Corona discharge: a faint, controlled electrical glow around a thin high-voltage wire. It fills the air with ions, which stick to dust grains and charge them.<span class="visually-hidden">)</span></span></span> wires on each channel centreline (2.5kV negative DC, j = 10mA/m²) generate N ≈ 3×10¹⁴ ions/m³, charging grains with a 3.5ms time constant during the 7.3ms idle residence time.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">02</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h7c4 0 5-6 11-6M3 12h7c4 0 5 6 11 6"/></svg></span>
-            <h3>Micro-gap capture</h3>
-            <p>A 1MV/m electric field drives charged grains across the s = 2.5mm half-gap onto grounded 50μm titanium foil walls (92m² total collector area; 1.59m/s achievable vs 0.34m/s needed at 5μm).</p>
-          </li>
-          <li class="step">
-            <span class="step-num">03</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 12.5a2 2 0 0 1-2 1.5h-9a2 2 0 0 1-2-1.5z"/><path d="M9 4h6M9 11v6M15 11v6"/></svg></span>
-            <h3>Stow &amp; post-landing wash</h3>
-            <p>Active during taxi-out and taxi-in, stowed before take-off power (avoiding a 21.7kPa high-speed pressure loss), and rinsed after shutdown (~30L wash to existing sumps) to prevent <span class="term" tabindex="0">back-corona<span class="term-def" role="tooltip"><span class="visually-hidden"> (</span>Back-corona: unwanted sparking inside the dust layer on the collector plates, which lowers capture. Regular washing prevents it.<span class="visually-hidden">)</span></span></span>.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">04</span>
-            <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
-            <h3>Exposure index (DEI)</h3>
-            <p>An optical-scattering inlet probe (0.01–10mg/m³, 1Hz) and <span class="term" tabindex="0">N1<span class="term-def" role="tooltip"><span class="visually-hidden"> (</span>N1: the fan's rotation speed, which every airliner engine already records.<span class="visually-hidden">)</span></span></span> fan-speed logs integrate a per-flight Dust Exposure Index weighted by <code class="code-inline">(N1/N1_ref)^2.5</code>.</p>
-          </li>
-        </ol>
-        <!-- Architecture + mode logic (schematic) -->
-        <div class="diagram-stack">
-          <figure class="diagram-card reveal">
-            <h3 class="diagram-title">Where ARES sits</h3>
-            <div class="diagram-scroll">
-              <svg class="diagram diagram--wide" viewBox="0 0 760 350" role="img" aria-labelledby="install-fig-title install-fig-desc">
-                <title id="install-fig-title">ARES installation concept</title>
-                <desc id="install-fig-desc">Half-section of a turbofan. Dust-laden air enters past an inlet dust monitor and passes the fan. About 90 percent of the flow goes to the bypass stream; the 10 to 15 percent bound for the core passes through the ARES cassette just behind the splitter, which is powered by a 2.5kV supply in ground mode and rinsed by a wash manifold after landing.</desc>
-                <defs>
-                  <marker id="dg-arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-fill-muted" d="M0 0 10 5 0 10z"/></marker>
-                  <marker id="dg-arrow2-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-fill-accent" d="M0 0 10 5 0 10z"/></marker>
-                </defs>
-                <!-- nacelle wall -->
-                <path class="dg-wall" d="M40 44 H610 L740 74 V86 L610 60 H40 Z"/>
-                <text class="dg-small" x="420" y="36">nacelle / fan case</text>
-                <!-- bypass -->
-                <rect class="dg-bypass" x="262" y="74" width="478" height="110"/>
-                <text class="dg-label" x="470" y="134">bypass stream · ~90% of mass flow</text>
-                <!-- splitter + core -->
-                <path class="dg-wall" d="M250 196 L740 184 V192 L262 204 Z"/>
-                <text class="dg-small" x="690" y="178" text-anchor="end">splitter</text>
-                <path class="dg-wall" d="M300 262 L740 248 V310 H300 Z"/>
-                <text class="dg-label" x="520" y="292" text-anchor="middle">engine core / compressor</text>
-                <!-- cassette -->
-                <rect class="dg-cassette" x="282" y="208" width="104" height="44" rx="4"/>
-                <text class="dg-label dg-strong" x="334" y="235" text-anchor="middle">ARES</text>
-                <text class="dg-small dg-accent" x="400" y="222">core-bound stream · 10–15%</text>
-                <text class="dg-small dg-accent" x="400" y="238">treated by cassette at idle</text>
-                <!-- fan + spinner -->
-                <rect class="dg-fan" x="200" y="60" width="14" height="270"/>
-                <text class="dg-label dg-strong" x="207" y="36" text-anchor="middle">Fan</text>
-                <path class="dg-wall" d="M110 330 Q160 300 200 280 V330 Z"/>
-                <line class="dg-axis" x1="40" y1="330" x2="740" y2="330"/>
-                <text class="dg-small" x="740" y="346" text-anchor="end">engine axis</text>
-                <!-- incoming air -->
-                <line class="dg-flow" x1="44" y1="100" x2="190" y2="100" marker-end="url(#dg-arrow2)"/>
-                <line class="dg-flow" x1="44" y1="140" x2="190" y2="140" marker-end="url(#dg-arrow2)"/>
-                <line class="dg-flow" x1="44" y1="180" x2="190" y2="180" marker-end="url(#dg-arrow2)"/>
-                <line class="dg-flow dg-flow--dust" x1="44" y1="222" x2="190" y2="222" marker-end="url(#dg-arrow2-acc)"/>
-                <line class="dg-flow dg-flow--dust" x1="44" y1="244" x2="190" y2="244" marker-end="url(#dg-arrow2-acc)"/>
-                <line class="dg-flow" x1="44" y1="290" x2="120" y2="290" marker-end="url(#dg-arrow2)"/>
-                <text class="dg-small dg-accent" x="44" y="210">dust-laden air</text>
-                <!-- monitor -->
-                <circle class="dg-monitor" cx="160" cy="78" r="7"/>
-                <text class="dg-small dg-charge" x="40" y="18">dust-exposure monitor (inlet probe)</text>
-                <line class="dg-leader" x1="120" y1="22" x2="156" y2="72"/>
-                <!-- callouts -->
-                <line class="dg-leader" x1="300" y1="252" x2="262" y2="310"/>
-                <text class="dg-small" x="226" y="324">HV supply · 2.5kV</text>
-                <line class="dg-leader" x1="372" y1="252" x2="372" y2="320"/>
-                <text class="dg-small" x="380" y="324">wash manifold + drain</text>
-              </svg>
+        <div class="doc-body">
+          <div class="eq-grid">
+            <div class="panel eq">
+              <p class="eq-tag">Ions available</p>
+              <p class="math"><var>Z</var> = <span class="frac"><span><var>Z</var><sub>0</sub></span><span><var>δ</var></span></span> = <span class="res">1.63 × 10⁻⁵ m²/V s</span></p>
+              <p class="math"><var>N</var> = <span class="frac"><span><var>j</var></span><span><var>e</var> <var>Z</var> <var>E</var></span></span> = <span class="res">4.5 × 10¹⁵ ions/m³</span></p>
+              <p>One ion per 70 billion air molecules. The air itself stays essentially uncharged; only the grains are.</p>
             </div>
-            <figcaption>Installation concept (schematic, not to scale). The cassette treats only the core stream, where the fine dust does the damage.</figcaption>
-          </figure>
-
-          <figure class="diagram-card reveal">
-            <h3 class="diagram-title">Mode logic across one flight</h3>
-            <ol class="mode-timeline" aria-label="ARES mode in each flight phase">
-              <li class="mode mode--on" style="--w:2"><strong>Taxi-out</strong><span>Idle · ARES on</span></li>
-              <li class="mode" style="--w:1.3"><strong>Take-off &amp; climb</strong><span>Stowed</span></li>
-              <li class="mode" style="--w:3.6"><strong>Cruise</strong><span>Stowed · HV off</span></li>
-              <li class="mode" style="--w:1.2"><strong>Landing roll</strong><span>Stowed</span></li>
-              <li class="mode mode--on" style="--w:2"><strong>Taxi-in</strong><span>Idle · ARES on</span></li>
-              <li class="mode mode--wash" style="--w:1.6"><strong>Shut-down</strong><span>Wash</span></li>
-            </ol>
-            <figcaption>Not to time scale. ARES deploys only at idle, where airflow is slow enough for capture, and stows before power is applied: at take-off the same cassette would cost ~15% of core-inlet pressure.</figcaption>
-          </figure>
+            <div class="panel eq">
+              <p class="eq-tag">Field charging (Pauthenier)</p>
+              <p class="math"><var>τ</var> = <span class="frac"><span>4 <var>ε</var><sub>0</sub> <var>E</var></span><span><var>j</var></span></span> = <span class="res">2.98 ms</span>,&ensp; <var>q</var><sub>f</sub> = <var>q</var><sub>s</sub> <span class="frac"><span><var>t</var></span><span><var>t</var> + <var>τ</var></span></span></p>
+              <p>With t = 0.06 m ÷ 20 m/s = 3.0 ms, t/(t + τ) = 0.50. Diffusion charging adds more, mostly on the smallest grains. Sand's relative permittivity is 4.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Reach</h3>
+            <p>No air is more than 4 mm from a tooth row. Ions cross that 4 mm at 137 m/s in 0.03 ms, a hundredth of the charging time, so the whole channel is swept with ions all the time.</p>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Grain size</th><th class="n">Charge</th><th class="n">Extra electrons</th><th class="n">Share of field-saturation charge</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0.5 µm</th><td class="n">7.1 × 10⁻¹⁷ C</td><td class="n">444</td><td class="n">61%</td></tr>
+                <tr><th scope="row">1 µm</th><td class="n">2.6 × 10⁻¹⁶ C</td><td class="n">1,642</td><td class="n">56%</td></tr>
+                <tr><th scope="row">2 µm</th><td class="n">1.0 × 10⁻¹⁵ C</td><td class="n">6,259</td><td class="n">54%</td></tr>
+                <tr class="is-key"><th scope="row">3 µm</th><td class="n">2.2 × 10⁻¹⁵ C</td><td class="n">13,826</td><td class="n">53%</td></tr>
+                <tr><th scope="row">5 µm</th><td class="n">6.1 × 10⁻¹⁵ C</td><td class="n">37,786</td><td class="n">52%</td></tr>
+                <tr><th scope="row">10 µm</th><td class="n">2.4 × 10⁻¹⁴ C</td><td class="n">149,107</td><td class="n">51%</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== The numbers ===== -->
-    <section class="section" id="physics" aria-labelledby="physics-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">04</span>The numbers</p>
-          <h2 id="physics-title">What our model predicts</h2>
-          <p>At taxi and idle, an engine's fan removes almost none of the fine dust. ARES is designed to capture most of it. These are concept-stage predictions from first-principles modelling, before simulation and wind-tunnel testing.</p>
+    <!-- ===== Proof 3: drift ===== -->
+    <section class="doc-section" id="drift" aria-labelledby="drift-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>05</b> Proof 3</p>
+          <h2 id="drift-title">Charged grains reach the slits in time</h2>
+          <p class="lede">Every grain from 0.5 to 10 µm crosses the 2 mm gap within 5 to 17 mm of travel, well inside the 80 mm push stage. Reaching the wall is not the limit; going through a slit is.</p>
         </div>
-
-        <figure class="card chart reveal">
-          <h3>Dust captured before it reaches the core, at idle</h3>
-          <div class="bars" role="img" aria-label="Capture efficiency at idle by particle size. Fan alone: 0.1% at 1 micron, 0.5% at 2, 2.8% at 5, 10.9% at 10, 43.2% at 20. ARES pessimistic: 24, 39, 67, 88 and 98%. ARES nominal: 43, 62, 89, 99 and 100%.">
-            <div class="bar-group">
-              <div class="bar-set">
-                <span class="bar bar--fan" style="--v:0.1"><b>0.1%</b></span>
-                <span class="bar bar--der" style="--v:24"><b>24%</b></span>
-                <span class="bar bar--nom" style="--v:43"><b>43%</b></span>
-              </div>
-              <span class="bar-label">1<span class="stat-unit">μm</span></span>
+        <div class="doc-body">
+          <div class="eq-grid">
+            <div class="panel eq">
+              <p class="eq-tag">Sideways drift speed (Schiller–Naumann drag)</p>
+              <p class="math"><var>w</var><sub>0</sub> = <span class="frac"><span><var>q</var> <var>E</var> <var>C</var><sub>c</sub></span><span>3π <var>μ</var> <var>d</var></span></span>,&ensp; <var>w</var> = <span class="frac"><span><var>w</var><sub>0</sub></span><span>1 + 0.15 <var>Re</var><sub>p</sub><sup>0.687</sup></span></span></p>
+              <p>The electric force qE is balanced by air drag, corrected above Stokes' law for the larger grains.</p>
             </div>
-            <div class="bar-group">
-              <div class="bar-set">
-                <span class="bar bar--fan" style="--v:0.5"><b>0.5%</b></span>
-                <span class="bar bar--der" style="--v:39"><b>39%</b></span>
-                <span class="bar bar--nom" style="--v:62"><b>62%</b></span>
-              </div>
-              <span class="bar-label">2<span class="stat-unit">μm</span></span>
-            </div>
-            <div class="bar-group">
-              <div class="bar-set">
-                <span class="bar bar--fan" style="--v:2.8"><b>2.8%</b></span>
-                <span class="bar bar--der" style="--v:67"><b>67%</b></span>
-                <span class="bar bar--nom" style="--v:89"><b>89%</b></span>
-              </div>
-              <span class="bar-label">5<span class="stat-unit">μm</span></span>
-            </div>
-            <div class="bar-group">
-              <div class="bar-set">
-                <span class="bar bar--fan" style="--v:10.9"><b>10.9%</b></span>
-                <span class="bar bar--der" style="--v:88"><b>88%</b></span>
-                <span class="bar bar--nom" style="--v:99"><b>99%</b></span>
-              </div>
-              <span class="bar-label">10<span class="stat-unit">μm</span></span>
-            </div>
-            <div class="bar-group">
-              <div class="bar-set">
-                <span class="bar bar--fan" style="--v:43.2"><b>43.2%</b></span>
-                <span class="bar bar--der" style="--v:98"><b>98%</b></span>
-                <span class="bar bar--nom" style="--v:100"><b>100%</b></span>
-              </div>
-              <span class="bar-label">20<span class="stat-unit">μm</span></span>
+            <div class="panel eq">
+              <p class="eq-tag">Time to cross against time available</p>
+              <p class="math"><var>X</var> = <span class="frac"><span><var>w</var> <var>L</var></span><span><var>V</var> <var>h</var></span></span>,&ensp; <var>P</var><sub>reach</sub> = 1 − e<sup>−<var>X</var></sup></p>
+              <p>The air spends 0.08 ÷ 20 = 4.0 ms in the push stage. The Deutsch form assumes turbulence keeps grains mixed, which is conservative.</p>
             </div>
           </div>
-          <figcaption class="chart-legend">
-            <span class="lg-fan">Engine fan alone</span>
-            <span class="lg-der">ARES, pessimistic case</span>
-            <span class="lg-nom">ARES, nominal model</span>
-            <span class="chart-axis-note">Particle diameter (μm). Finer dust does the most hidden damage.</span>
-          </figcaption>
-        </figure>
-
-        <p class="swipe-hint" aria-hidden="true">Swipe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
-        <div class="grid grid--3 spec-row snap-row">
-          <div class="card spec reveal"><span class="spec-value" data-count="2.3">~2.3<span class="stat-unit">kW</span></span><p>electrical power per engine, at idle only</p></div>
-          <div class="card spec reveal" style="--d:1"><span class="spec-value" data-count="35">~35<span class="stat-unit">kg</span></span><p>installed mass per engine</p></div>
-          <div class="card spec reveal" style="--d:2"><span class="spec-value" data-count="3.6">~3.6<span class="stat-unit">%</span></span><p>core-inlet pressure loss at idle, aiming for about a third of that with streamlined fairings</p></div>
+          <div class="panel eq">
+            <p class="eq-tag">Capture</p>
+            <p class="math"><var>η</var> = (1 − <var>s</var>) <var>ε</var> (1 − e<sup>−<var>X</var></sup>) + <var>β</var> [1 − (1 − <var>s</var>) <var>ε</var> (1 − e<sup>−<var>X</var></sup>)]</p>
+            <p>A grain is caught if it reaches the wall and goes through a slit (ε), less sneakage s past seams; grains carried by the 0.1% dump flow (β) count too. Nominal: ε = 0.95, s = 0. Planning: ε = 0.75, s = 2% and X divided by 4 for uneven fields, maldistribution and re-entrainment.</p>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Grain</th><th class="n">Drift speed w</th><th class="n">Re<sub>p</sub></th><th class="n">Time to cross 2 mm</th><th class="n">Travel while crossing</th><th class="n">X</th><th class="n">Nominal</th><th class="n">Planning</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0.5 µm</th><td class="n">2.38 m/s</td><td class="n">0.41</td><td class="n">0.84 ms</td><td class="n">16.8 mm</td><td class="n">4.8</td><td class="n">94.2%</td><td class="n">51.1%</td></tr>
+                <tr><th scope="row">1 µm</th><td class="n">3.88 m/s</td><td class="n">1.35</td><td class="n">0.52 ms</td><td class="n">10.3 mm</td><td class="n">7.8</td><td class="n">95.0%</td><td class="n">63.0%</td></tr>
+                <tr><th scope="row">2 µm</th><td class="n">5.83 m/s</td><td class="n">4.06</td><td class="n">0.34 ms</td><td class="n">6.9 mm</td><td class="n">11.7</td><td class="n">95.0%</td><td class="n">69.5%</td></tr>
+                <tr class="is-key"><th scope="row">3 µm</th><td class="n">6.86 m/s</td><td class="n">7.16</td><td class="n">0.29 ms</td><td class="n">5.8 mm</td><td class="n">13.7</td><td class="n">95.0%</td><td class="n">71.1%</td></tr>
+                <tr><th scope="row">5 µm</th><td class="n">7.63 m/s</td><td class="n">13.3</td><td class="n">0.26 ms</td><td class="n">5.2 mm</td><td class="n">15.3</td><td class="n">95.0%</td><td class="n">71.9%</td></tr>
+                <tr><th scope="row">10 µm</th><td class="n">7.50 m/s</td><td class="n">26.1</td><td class="n">0.27 ms</td><td class="n">5.3 mm</td><td class="n">15.0</td><td class="n">95.0%</td><td class="n">71.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <!-- Interactive dust budget (logic in assets/js/main.js, "Dust budget calculator") -->
-        <div class="card calc reveal" id="calc">
-          <h3>Try it: how taxi time changes the benefit</h3>
-          <p>ARES works during taxi and idle, so the longer an aircraft spends on the ground, the more it removes. Busy desert hubs with long taxi times benefit most.</p>
-          <div class="calc-grid" style="margin-top:1.6rem">
-            <form class="calc-controls" id="calc-form" onsubmit="return false">
-              <div class="calc-field">
-                <label for="calc-taxi">Taxi / idle time per flight <output id="calc-taxi-out" for="calc-taxi">20 min</output></label>
-                <input type="range" id="calc-taxi" min="5" max="60" step="1" value="20">
-              </div>
-              <div class="calc-field">
-                <fieldset>
-                  <legend>Dust conditions</legend>
-                  <div class="seg">
-                    <input type="radio" name="calc-dust" id="calc-dust-day" value="1" checked><label for="calc-dust-day">Dusty day · 0.3mg/m³</label>
-                    <input type="radio" name="calc-dust" id="calc-dust-event" value="10"><label for="calc-dust-event">Dust event · ~10×</label>
+      </div>
+    </section>
+
+    <!-- ===== Capture per flight + calculator ===== -->
+    <section class="doc-section" id="capture" aria-labelledby="capture-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>06</b> Capture</p>
+          <h2 id="capture-title">Sand removed per flight</h2>
+          <p class="lede">Capture is flat at about 95% (nominal) and 70% (planning) above 1 µm. Over a dusty flight the sand reaching the combustor falls from 24.0 g to 10.2 g (planning) or 1.9 g (nominal).</p>
+        </div>
+        <div class="doc-body">
+          <div class="panel grow">
+            <h3>Capture by grain size, take-off</h3>
+            <div class="cap-chart" role="img" aria-label="Capture by grain size. Nominal case: 94.2% at 0.5 microns and 95.0% from 1 to 10 microns. Planning case: 51.1% at 0.5, 63.0% at 1, 69.5% at 2, 71.1% at 3, 71.9% at 5 and 71.8% at 10 microns." style="margin-top:44px">
+              <div class="cap-col"><span class="cap-bar" style="--v:94.2%"><span class="bar-fill is-nom"></span><b>94</b></span><span class="cap-bar" style="--v:51.1%"><span class="bar-fill is-plan"></span><b>51</b></span></div>
+              <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:63%"><span class="bar-fill is-plan"></span><b>63</b></span></div>
+              <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:69.5%"><span class="bar-fill is-plan"></span><b>70</b></span></div>
+              <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:71.1%"><span class="bar-fill is-plan"></span><b>71</b></span></div>
+              <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:71.9%"><span class="bar-fill is-plan"></span><b>72</b></span></div>
+              <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:71.8%"><span class="bar-fill is-plan"></span><b>72</b></span></div>
+            </div>
+            <div class="cap-axis" aria-hidden="true"><span>0.5 µm</span><span>1 µm</span><span>2 µm</span><span>3 µm</span><span>5 µm</span><span>10 µm</span></div>
+            <ul class="legend">
+              <li><i class="k-charge"></i>Nominal case, %</li>
+              <li><i class="k-line" style="box-shadow: inset 0 0 0 1px var(--charge)"></i>Planning case, %</li>
+            </ul>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Phase</th><th class="n">Sand into core</th><th class="n">Push field</th><th class="n">Nominal (3 / 8 µm)</th><th class="n">Planning (3 / 8 µm)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Idle and taxi</th><td class="n">10.1 g</td><td class="n">1.9 MV/m</td><td class="n">88.2% / 94.0%</td><td class="n">41.2% / 55.8%</td></tr>
+                <tr><th scope="row">Take-off</th><td class="n">4.5 g</td><td class="n">7.0 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">69.6% / 71.4%</td></tr>
+                <tr><th scope="row">Climb to 20,000 ft</th><td class="n">9.5 g</td><td class="n">6.1 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">69.1% / 71.5%</td></tr>
+                <tr class="is-key"><th scope="row">Dusty flight</th><td class="n">24.0 g</td><td class="n"></td><td class="n">92.1% (1.9 g through)</td><td class="n">57.5% (10.2 g through)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine" style="margin-top:0">Idle is the weakest phase: the air there is only a quarter as dense, so it sparks at a lower field. It is also the dustiest, because taxiing stirs up runway dust. Size mix after the fan follows Vogel et al. (2019): fragmented sand at 3 µm mass median, sand as ingested at 8 µm.</p>
+
+          <div class="panel" id="calc">
+            <h3>Slit pass rate calculator</h3>
+            <p>The share of grains at the wall that go through a slit (ε) is the biggest lever, and the number our bench cell measures.</p>
+            <div class="calc" style="margin-top:28px">
+              <form class="calc-in" onsubmit="return false">
+                <div class="calc-field">
+                  <label class="calc-label" for="calc-eps">Slit pass rate ε <output id="calc-eps-out" for="calc-eps">0.75</output></label>
+                  <div class="ruler-wrap">
+                    <input class="range" type="range" id="calc-eps" min="50" max="95" step="1" value="75" aria-describedby="calc-eps-marks">
+                    <div class="ruler" aria-hidden="true"></div>
+                    <div class="ruler-marks" id="calc-eps-marks">
+                      <span style="--f:0" class="is-start">0.50</span>
+                      <span style="--f:.5556">0.75 planning</span>
+                      <span style="--f:1" class="is-end">0.95 nominal</span>
+                    </div>
                   </div>
-                </fieldset>
-              </div>
-              <div class="calc-field">
-                <fieldset>
-                  <legend>Cassette performance</legend>
-                  <div class="seg">
-                    <input type="radio" name="calc-perf" id="calc-perf-nom" value="nominal" checked><label for="calc-perf-nom">Nominal model</label>
-                    <input type="radio" name="calc-perf" id="calc-perf-der" value="derated"><label for="calc-perf-der">Pessimistic (×0.5)</label>
-                  </div>
-                </fieldset>
-              </div>
-            </form>
-            <div class="calc-result" aria-live="polite">
-              <div class="calc-headline">
-                <span class="stat-value text-charge" id="calc-pct">−69%</span>
-                <p>core dust per engine, per flight</p>
-              </div>
-              <div class="calc-bars">
-                <div class="calc-bar">
-                  <div class="calc-bar-head"><span>Without ARES</span><span id="calc-no">12.8g</span></div>
-                  <div class="calc-track"><span class="calc-seg calc-seg--idle" id="calc-no-idle"></span><span class="calc-seg calc-seg--power" id="calc-no-power"></span></div>
                 </div>
-                <div class="calc-bar">
-                  <div class="calc-bar-head"><span>With ARES</span><span id="calc-with">3.9g</span></div>
-                  <div class="calc-track"><span class="calc-seg calc-seg--idle" id="calc-with-idle"></span><span class="calc-seg calc-seg--captured" id="calc-with-captured"></span><span class="calc-seg calc-seg--power" id="calc-with-power"></span></div>
+                <div class="calc-field">
+                  <fieldset>
+                    <legend>Case</legend>
+                    <div class="seg">
+                      <input type="radio" name="calc-case" id="calc-plan" value="planning" checked><label for="calc-plan">Planning</label>
+                      <input type="radio" name="calc-case" id="calc-nom" value="nominal"><label for="calc-nom">Nominal</label>
+                    </div>
+                  </fieldset>
+                </div>
+              </form>
+              <div class="calc-out" aria-live="polite">
+                <div class="calc-big"><b id="calc-pct">57.5%</b><span>of the sand removed on a dusty flight</span></div>
+                <div class="calc-bars">
+                  <div class="calc-bar-head"><span>Reaches the combustor</span><b id="calc-thru">10.2 g</b></div>
+                  <div class="calc-bar-head"><span>Removed by ARES-Core</span><b id="calc-out">13.8 g</b></div>
+                  <div class="calc-track"><span class="is-thru" id="calc-bar-thru"></span><span class="is-out" id="calc-bar-out"></span></div>
                 </div>
               </div>
-              <div class="calc-legend"><span class="lg-idle">Taxi / idle dust reaching core</span><span class="lg-captured">Captured by ARES</span><span class="lg-power">Take-off &amp; landing (ARES stowed)</span></div>
             </div>
+            <p class="fine">In the model, flight-total removal is close to proportional to ε: 38% at 0.5, 46% at 0.6, 57.5% at 0.75 and 69% at 0.9 in the planning case. The calculator uses that line.</p>
           </div>
-          <p class="fine-print">Scales our screening-model budget (20 min taxi, 0.3mg/m³) linearly with taxi time and dust concentration. Take-off and landing dust is unchanged because the cassette is stowed. Concept-stage predictions, not test results.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== The technicalities (always dark "datasheet" styling; tabs in main.js) ===== -->
-    <section class="section section--tech" id="technical" aria-labelledby="tech-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">05</span>The technicalities</p>
-          <h2 id="tech-title">Under the cowling</h2>
-          <p>The governing physics, the design point and the assumptions behind every number on this page. A first-principles screening model, written to be challenged.</p>
+    <!-- ===== Pressure loss ===== -->
+    <section class="doc-section" id="pressure" aria-labelledby="pressure-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>07</b> Pressure</p>
+          <h2 id="pressure-title">Pressure loss: 0.16%</h2>
+          <p class="lede">7.0 kPa of the 4,386 kPa available at take-off. The engine makes it up with about 0.08% more fuel and no loss of thrust. Every loss term scales with the dynamic pressure in the channels.</p>
         </div>
-
-        <div class="tech-panel reveal" data-tabs>
-          <div class="tech-tabs" role="tablist" aria-label="Technical detail">
-            <button type="button" role="tab" id="tab-physics" aria-controls="panel-physics" aria-selected="true">Physics</button>
-            <button type="button" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false">Design point</button>
-            <button type="button" role="tab" id="tab-results" aria-controls="panel-results" aria-selected="false">Model results</button>
-            <button type="button" role="tab" id="tab-assume" aria-controls="panel-assume" aria-selected="false">Assumptions &amp; limits</button>
-          </div>
-
-          <!-- Physics -->
-          <div class="tech-body" role="tabpanel" id="panel-physics" aria-labelledby="tab-physics">
-            <div class="card scaling">
-              <h3>Why it has to be a micro-gap</h3>
-              <p>Electrostatic migration speed is small at airliner flow speeds, so the only lever is distance. Required sideways speed to reach a wall within the residence time, against what the field can deliver to a 5μm grain:</p>
-              <div class="scaling-chart" role="img" aria-label="Required versus achievable migration speed, log scale. Whole inlet, 1.4 metres to wall: 93 metres per second required, 0.14 achievable. Open core annulus, 0.18 metres: 25 required, 0.14 achievable. ARES micro-gap, 2.5 millimetres: 0.34 required, 1.59 achievable.">
-                <div class="scaling-row">
-                  <span class="scaling-name">Whole inlet<small>1.4m to wall</small></span>
-                  <div class="scaling-bars">
-                    <span class="sbar sbar--need sbar--inside" style="--w:98.9%"><b>93m/s needed</b></span>
-                    <span class="sbar sbar--have" style="--w:4.9%"><b>0.14m/s</b></span>
-                  </div>
-                  <span class="scaling-verdict is-fail">~650× short</span>
-                </div>
-                <div class="scaling-row">
-                  <span class="scaling-name">Core annulus<small>0.18m open channel</small></span>
-                  <div class="scaling-bars">
-                    <span class="sbar sbar--need sbar--inside" style="--w:79.9%"><b>25m/s needed</b></span>
-                    <span class="sbar sbar--have" style="--w:4.9%"><b>0.14m/s</b></span>
-                  </div>
-                  <span class="scaling-verdict is-fail">~180× short</span>
-                </div>
-                <div class="scaling-row">
-                  <span class="scaling-name">ARES micro-gap<small>s = 2.5mm, E = 1MV/m</small></span>
-                  <div class="scaling-bars">
-                    <span class="sbar sbar--need" style="--w:17.7%"><b>0.34m/s needed</b></span>
-                    <span class="sbar sbar--have" style="--w:40%"><b>1.59m/s</b></span>
-                  </div>
-                  <span class="scaling-verdict is-pass">~4.7× margin</span>
-                </div>
-                <div class="scaling-axis" aria-hidden="true"><span>0.1</span><span>1</span><span>10</span><span>100 m/s</span></div>
-              </div>
-              <div class="chart-legend"><span class="lg-need">Required migration speed</span><span class="lg-have">Achievable (5μm grain)</span></div>
+        <div class="doc-body">
+          <div class="panel">
+            <p class="math"><var>q</var> = ½ <var>ρ</var> <var>V</var>² = ½ × 14.75 × 20² = <span class="res">2,951 Pa</span></p>
+            <div class="stack" style="margin-top:18px" role="img" aria-label="Take-off pressure loss: emitter teeth 0.96 kPa, wall friction 1.64 kPa, entry and exit 4.43 kPa, 7.02 kPa in total.">
+              <span style="--v:0.96">0.96</span><span style="--v:1.64">1.64</span><span style="--v:4.43">4.43 kPa</span>
             </div>
-
-            <div class="eq-grid">
-              <article class="card eq">
-                <p class="eq-tag">01 · Particle response</p>
-                <p class="eq-math">τ<sub>p</sub> = ρ<sub>p</sub> d² C<sub>c</sub> / 18μ</p>
-                <p>Relaxation time grows with d². 9μs at 1μm against 777μs at 10μm: fine grains follow the streamlines, which is why the fan's centrifuge misses them.</p>
-              </article>
-              <article class="card eq">
-                <p class="eq-tag">02 · Charging</p>
-                <p class="eq-math">q(t) = q<sub>s</sub> · t / (t + τ<sub>c</sub>),&nbsp; τ<sub>c</sub> = 4ε<sub>0</sub> / (N e Z)</p>
-                <p>Field (Pauthenier) plus diffusion (White) charging. At j = 10mA/m², N ≈ 3.0×10¹⁴ m⁻³ and τ<sub>c</sub> = 3.5ms against a 7.3ms residence: about two-thirds of saturation charge at exit.</p>
-              </article>
-              <article class="card eq">
-                <p class="eq-tag">03 · Migration</p>
-                <p class="eq-math">w = q E C<sub>c</sub> / 3πμd,&nbsp; q<sub>s</sub> = 4πε<sub>0</sub> E a² · 3ε<sub>r</sub>/(ε<sub>r</sub>+2)</p>
-                <p>Stokes drag against the Coulomb force. In a micro-gap the same physics gives 1.59m/s at E = V/s = 1MV/m from only 2.5kV.</p>
-              </article>
-              <article class="card eq">
-                <p class="eq-tag">04 · Collection</p>
-                <p class="eq-math">η(d) = 1 − exp[ −(1/s) ∫<sub>0</sub><sup>t<sub>res</sub></sup> w(t) dt ]</p>
-                <p>Deutsch–Anderson for a turbulent, well-mixed parallel-plate channel, with w rising as charge builds. A ×0.5 exponent gives the pessimistic case.</p>
-              </article>
-              <article class="card eq">
-                <p class="eq-tag">05 · Pressure loss</p>
-                <p class="eq-math">Δp = (f L/D<sub>h</sub> + K) · ½ρV²,&nbsp; f = 0.316 Re<sup>−0.25</sup></p>
-                <p>D<sub>h</sub> = 2 × pitch, K = 1.2. 3.6kPa at 55m/s idle, but 21.7kPa (15% of core-inlet pressure) at 124m/s take-off: the reason ARES stows above idle.</p>
-              </article>
-              <article class="card eq">
-                <p class="eq-tag">06 · Power</p>
-                <p class="eq-math">P = V · j · A<sub>w</sub>,&nbsp; A<sub>w</sub> = (2L / pitch) · A<sub>core</sub></p>
-                <p>Ion current, not dust charge, sets the power: almost every ion lands on a plate. 92m² of collector at 2.5kV and 10mA/m² gives 2.31kW.</p>
-              </article>
-            </div>
+            <ul class="stack-key">
+              <li><i></i><span>Emitter teeth, as 12 rows of 0.2 mm wire</span><b>0.96</b></li>
+              <li><i></i><span>Wall friction (Blasius)</span><b>1.64</b></li>
+              <li><i></i><span>Entry and exit, 1.5 q</span><b>4.43</b></li>
+            </ul>
+            <p class="fine">Total 7.02 kPa, 0.160% of P3. Entry and exit is the biggest term; rounded leading edges and a tapered exit would cut it, but these numbers take no credit for that.</p>
           </div>
-
-          <!-- Design point -->
-          <div class="tech-body" role="tabpanel" id="panel-design" aria-labelledby="tab-design" hidden>
-            <div class="spec-sheet">
-              <div class="card"><h3 class="spec-group">Geometry</h3><dl>
-                <div><dt>Channels</dt><dd>36 concentric</dd></div>
-                <div><dt>Plate pitch / half-gap s</dt><dd>5mm / 2.5mm</dd></div>
-                <div><dt>Channel length L</dt><dd>0.40m</dd></div>
-                <div><dt>Core annulus</dt><dd>r 0.42–0.60m, 0.58m²</dd></div>
-                <div><dt>Collectors</dt><dd>50μm titanium foil, grounded</dd></div>
-                <div><dt>Blockage</dt><dd>~1%</dd></div>
-              </dl></div>
-              <div class="card"><h3 class="spec-group">Electrical</h3><dl>
-                <div><dt>Supply</dt><dd>2.5kV negative DC, current-limited</dd></div>
-                <div><dt>Mean field E = V/s</dt><dd>1MV/m</dd></div>
-                <div><dt>Corona wires</dt><dd>25μm, on channel centreline</dd></div>
-                <div><dt>Current density j</dt><dd>10mA/m²</dd></div>
-                <div><dt>Collector area A<sub>w</sub></dt><dd>92m²</dd></div>
-                <div><dt>Power</dt><dd>~2.3kW per engine</dd></div>
-              </dl></div>
-              <div class="card"><h3 class="spec-group">Flow &amp; operation</h3><dl>
-                <div><dt>Core-inlet velocity</dt><dd>55m/s idle · 124m/s take-off</dd></div>
-                <div><dt>Residence time</dt><dd>7.3ms idle · 3.2ms take-off</dd></div>
-                <div><dt>Mode</dt><dd>On at taxi/idle; stowed above idle</dd></div>
-                <div><dt>Pressure loss at idle</dt><dd>3.6kPa (3.6%); ~1.2kPa with fairings</dd></div>
-                <div><dt>Wash</dt><dd>~30L after shutdown</dd></div>
-                <div><dt>Installed mass</dt><dd>~35kg per engine</dd></div>
-              </dl></div>
-            </div>
-            <p class="fine-print">Pitch is a trade: smaller gaps capture more but add plates, mass and spark-over risk. In the screening model, 4–5mm is the sweet spot; below 4mm, manufacturing tolerance and breakdown margin dominate.</p>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Phase</th><th class="n">Pressure loss</th><th class="n">Share of local pressure</th></tr></thead>
+              <tbody>
+                <tr class="is-key"><th scope="row">Take-off</th><td class="n">7.0 kPa</td><td class="n">0.160%</td></tr>
+                <tr><th scope="row">Climb</th><td class="n">5.6 kPa</td><td class="n">0.161%</td></tr>
+                <tr><th scope="row">Idle</th><td class="n">3.0 kPa</td><td class="n">0.56%</td></tr>
+                <tr><th scope="row">Cruise, voltage off (estimate)</th><td class="n">similar</td><td class="n">about 0.15–0.2%</td></tr>
+              </tbody>
+            </table>
           </div>
+          <dl class="spec-list">
+            <div><dt>Added to the combustor's 3–4% loss</dt><dd>about +5% of that loss</dd></div>
+            <div><dt>Fuel for the same thrust</dt><dd>+0.08% (0.5% fuel per 1% pressure loss)</dd></div>
+            <div><dt>Fuel cost per engine per year</dt><dd>about $12,100</dd></div>
+            <div><dt>Air removed from the core</dt><dd>0.1% (0.11 kg/s), only while dumping</dd></div>
+            <div><dt>Total engine airflow affected</dt><dd>about 0.01%</dd></div>
+            <div><dt>Frontal area blocked by sheets</dt><dd>43%; the gaps are sized for 20 m/s, slower than today's air here</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
-          <!-- Model results -->
-          <div class="tech-body" role="tabpanel" id="panel-results" aria-labelledby="tab-results" hidden>
-            <div class="grid grid--2">
-              <div class="card">
-                <h3>Fractional capture efficiency at idle</h3>
-                <p>Deutsch-Anderson parallel-plate model (L = 0.40m, pitch 5mm, s = 2.5mm, V = 2.5kV, E = 1MV/m, j = 10mA/m², t_res = 7.3ms) comparing fan swirl alone, nominal ARES, and a pessimistic ×0.5 derated case:</p>
-                <div class="table-wrap">
-                  <table class="data-table">
-                    <thead>
-                      <tr>
-                        <th>Particle size</th>
-                        <th>1<span class="stat-unit">μm</span></th>
-                        <th>2<span class="stat-unit">μm</span></th>
-                        <th>5<span class="stat-unit">μm</span></th>
-                        <th>10<span class="stat-unit">μm</span></th>
-                        <th>20<span class="stat-unit">μm</span></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Fan alone (idle)</td>
-                        <td>0.1%</td>
-                        <td>0.5%</td>
-                        <td>2.8%</td>
-                        <td>10.9%</td>
-                        <td>43.2%</td>
-                      </tr>
-                      <tr class="row-highlight">
-                        <td>ARES idle (nominal)</td>
-                        <td>43%</td>
-                        <td>62%</td>
-                        <td>89%</td>
-                        <td>99%</td>
-                        <td>100%</td>
-                      </tr>
-                      <tr>
-                        <td>ARES idle (derated ×0.5)</td>
-                        <td>24%</td>
-                        <td>39%</td>
-                        <td>67%</td>
-                        <td>88%</td>
-                        <td>98%</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="card" style="--d:1">
-                <h3>Per-flight core dust budget &amp; sizing</h3>
-                <p>Per engine on a 0.3mg/m³ dusty day (MMD 8μm, σ_g = 2.0; 1,200s taxi/idle + 90s take-off/landing power, cassette stowed at high power):</p>
-                <div class="table-wrap">
-                  <table class="data-table">
-                    <thead>
-                      <tr>
-                        <th>Phase</th>
-                        <th>Through engine</th>
-                        <th>Core (no ARES)</th>
-                        <th>Core (with ARES)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Taxi / idle (1,200s)</td>
-                        <td>80g</td>
-                        <td>9.8g</td>
-                        <td>0.9g (2.4g derated)</td>
-                      </tr>
-                      <tr>
-                        <td>Take-off / landing (90s)</td>
-                        <td>50g</td>
-                        <td>3.1g</td>
-                        <td>3.1g (stowed)</td>
-                      </tr>
-                      <tr class="row-highlight">
-                        <td>Total per flight</td>
-                        <td>130g</td>
-                        <td>12.8g</td>
-                        <td>3.9g (−69% nominal / −58% derated)</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-                <p style="margin-top:1rem"><strong>Nominal design point:</strong> ~2.3kW electrical power, ~35kg per engine, and ~3.6kPa (3.6%) core-inlet pressure loss at idle (~1.2kPa target with streamlined entry/exit fairings, K ≈ 0.3).</p>
-              </div>
+    <!-- ===== Mass ===== -->
+    <section class="doc-section" id="mass" aria-labelledby="mass-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>08</b> Mass</p>
+          <h2 id="mass-title">Mass: 129 kg per engine</h2>
+          <p class="lede">Roughly 2% of an engine of about six tonnes. The wall area depends only on how much air is treated and how fast the grains drift.</p>
+        </div>
+        <div class="doc-body">
+          <div class="panel">
+            <p class="math"><var>A</var><sub>wall</sub> = <span class="frac"><span><var>Q</var> <var>X</var></span><span><var>w</var></span></span> = <span class="frac"><span>7.56 × 11.7</span><span>5.83</span></span> = <span class="res">15.1 m²</span></p>
+            <div class="stack" style="margin-top:18px" role="img" aria-label="Mass: high-voltage sheets 18.6 kg, slotted earthed sheets 37.2 kg, frames, spacers, insulators and teeth 27.9 kg, casing extension 30 kg, dump ducts 15 kg; 128.7 kg in total.">
+              <span style="--v:18.6">18.6</span><span style="--v:37.2">37.2</span><span style="--v:27.9">27.9</span><span style="--v:30">30.0</span><span style="--v:15">15.0</span>
+            </div>
+            <ul class="stack-key">
+              <li><i></i><span>HV sheets, 7.6 m² of 0.3 mm nickel alloy</span><b>18.6</b></li>
+              <li><i></i><span>Slotted earthed sheets, hollow, two skins</span><b>37.2</b></li>
+              <li><i></i><span>Frames, spacers, insulators, teeth</span><b>27.9</b></li>
+              <li><i></i><span>Casing extension, up to 4 cm</span><b>30.0</b></li>
+              <li><i></i><span>Dump ducts, manifold, valve</span><b>15.0</b></li>
+            </ul>
+            <p class="fine">Total 128.7 kg. Moving upstream to thinner air would make it heavier: wall area grows roughly as 1/δ³. The HP compressor exit is the lightest place to clean all the core air.</p>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>Making it lighter: estimates, to be modelled in full</caption>
+              <thead><tr><th>Change</th><th class="n">Mass</th><th>Trade-off</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Baseline</th><td class="n">129 kg</td><td></td></tr>
+                <tr><th scope="row">0.15 mm sheets (from 0.3 mm)</th><td class="n">~87 kg</td><td>Stiffer frames needed against flutter</td></tr>
+                <tr><th scope="row">Push stage of 6 cm (from 8 cm)</th><td class="n">~108 kg</td><td>Lower X; planning capture drops a few points</td></tr>
+                <tr class="is-key"><th scope="row">Both</th><td class="n">~76 kg</td><td>Both of the above</td></tr>
+                <tr><th scope="row">Treat only the outer half of the annulus</th><td class="n">~85 kg</td><td>Removes only about half as much sand</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Power, heat, dump ===== -->
+    <section class="doc-section" id="power" aria-labelledby="power-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>09</b> Power</p>
+          <h2 id="power-title">Power, heat and dump flow</h2>
+          <p class="lede">About 19 kW, 0.15 K of heating, and a turbine 1.4 K hotter while dumping. All three are small.</p>
+        </div>
+        <div class="doc-body">
+          <div class="eq-grid">
+            <div class="panel eq">
+              <p class="eq-tag">Electrical power</p>
+              <p class="math"><var>P</var> = <var>j</var> <var>A</var><sub>emit</sub> <var>V</var> = 0.57 A × 33,700 V = <span class="res">19.1 kW</span></p>
+              <p>The push stage draws almost no current: its field is below corona onset. 19 kW is about 4% of one engine's generator capacity on a 787.</p>
+            </div>
+            <div class="panel eq">
+              <p class="eq-tag">Turbine temperature while dumping</p>
+              <p class="math">Δ<var>T</var><sub>4</sub> = <span class="frac"><span><var>β</var></span><span>1 − <var>β</var></span></span> <var>T</var><sub>45</sub> = <span class="frac"><span>0.001</span><span>0.999</span></span> × 1,409 = <span class="res">1.4 K</span></p>
+              <p>Heat added to the air: 19,100 ÷ (111.6 × 1,150) = 0.15 K, which is negligible.</p>
             </div>
           </div>
+          <dl class="spec-list">
+            <div><dt>Dump flow</dt><dd>0.11 kg/s (0.1% of core)</dd></div>
+            <div><dt>Fuel while dumping</dt><dd>+0.1%, dusty phases only, about 0.75 h a flight</dd></div>
+            <div><dt>Fuel cost per engine per year</dt><dd>about $1,000</dd></div>
+            <div><dt>Dump outlet</dt><dd>20 mm² choked orifice</dd></div>
+            <div><dt>Gas speed into the slits</dt><dd>1.7 mm/s; the field drives grains in at 2–8 m/s</dd></div>
+            <div><dt>Gas speed along the plenums</dt><dd>about 0.6 m/s</dd></div>
+            <div><dt>Settling of a 10 µm grain</dt><dd>about 3 mm/s, 200× slower than the plenum flow</dd></div>
+            <div><dt>Sand in the dump air at take-off</dt><dd>about 0.7 g per kg of air, assuming 4.5 g over 60 s</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
-          <!-- Assumptions & limits -->
-          <div class="tech-body" role="tabpanel" id="panel-assume" aria-labelledby="tab-assume" hidden>
-            <div class="grid grid--2">
-              <div class="card">
-                <h3>Key assumptions</h3>
-                <ul class="assume-list">
-                  <li><span>Reference engine</span><span>Generic widebody high-bypass turbofan (GEnx / Trent 1000 class), 2.8m fan, BPR 6 at idle</span></li>
-                  <li><span>Air</span><span>45°C, 101kPa: ρ = 1.107kg/m³, μ = 1.93×10⁻⁵Pa·s</span></li>
-                  <li><span>Dust</span><span>Quartz-like, 2650kg/m³, ε<sub>r</sub> = 4; mass-lognormal, MMD 8μm, σ<sub>g</sub> = 2.0</span></li>
-                  <li><span>Concentration</span><span>0.3mg/m³ dusty day, ×2 at power from jet-wash re-suspension</span></li>
-                  <li><span>Ground phases</span><span>1,200s taxi/idle and 90s take-off and landing power per flight</span></li>
-                  <li><span>Ion mobility</span><span>2.1×10⁻⁴ m²/V·s (negative air ions)</span></li>
-                  <li><span>Losses</span><span>Entry and exit K = 1.2 (≈0.3 with fairings)</span></li>
-                </ul>
-              </div>
-              <div class="card">
-                <h3>Known limits of the model</h3>
-                <ul class="limit-list">
-                  <li>Deutsch–Anderson assumes well-mixed flow; fan swirl and particle bounce are not captured.</li>
-                  <li>Mean field V/s is used; the local field near the wire is higher, so breakdown margin must be tested, especially at 80–90% humidity.</li>
-                  <li>The fan-separation baseline is a simple centrifuge model and needs calibrating with CFD.</li>
-                  <li>Back-corona depends on the resistivity of the dust layer, which varies widely for desert dust.</li>
-                  <li>Every value is a screening estimate to be replaced with engine-manufacturer and site data.</li>
-                </ul>
-                <p class="fine-print">Next: CFD with discrete-phase particle tracking, then a single-channel bench cell in a 55m/s dust wind tunnel. <a class="link-arrow" href="#roadmap">See the roadmap</a></p>
-              </div>
+    <!-- ===== Other checks ===== -->
+    <section class="doc-section" id="checks" aria-labelledby="checks-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>10</b> Checks</p>
+          <h2 id="checks-title">Other checks</h2>
+          <p class="lede">No other physical effect stops the design. Five items need engineering work or testing: thermal expansion, sheet vibration, feedthroughs, occasional sparks and corona at 44 bar.</p>
+        </div>
+        <div class="doc-body">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Check</th><th>Calculation or reasoning</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Grain inertia</th><td>Relaxation time 14 µs at 2 µm, 0.35 ms at 10 µm. A 10 µm grain lags about 7 mm before full drift speed and still crosses within about 12 mm.</td><td><span class="chip chip--ok">OK</span></td></tr>
+                <tr><th scope="row">Turbulence</th><td>Push-gap Reynolds number 27,800. Eddies of about 1 m/s are below the 2–8 m/s drift, and the Deutsch formula already assumes full mixing.</td><td><span class="chip chip--ok">Counted</span></td></tr>
+                <tr><th scope="row">Ionic wind</th><td>About 1.3 m/s sideways, 6% of the 20 m/s flow, pushing towards the walls.</td><td><span class="chip chip--ok">Helps; left out</span></td></tr>
+                <tr><th scope="row">Wall erosion</th><td>Grains hit at 2–8 m/s against hundreds of m/s on compressor blades; erosion scales roughly with v<sup>2.5</sup>.</td><td><span class="chip chip--ok">OK</span></td></tr>
+                <tr><th scope="row">Sticky sand and clogging</th><td>CMAS softens above about 1,100 °C; the walls run at 763 °C. Nothing is stored; grains leave continuously.</td><td><span class="chip chip--test">Hot endurance test</span></td></tr>
+                <tr><th scope="row">Back-corona</th><td>Needs a thick, highly resistive dust layer. Silicate resistivity drops steeply when hot, and the slotted walls are swept clean.</td><td><span class="chip chip--ok">Unlikely</span></td></tr>
+                <tr><th scope="row">Ozone and NO<sub>x</sub></th><td>Ozone breaks down in well under a second above about 250 °C. Corona power is about 0.04% of the combustor's 50 MW.</td><td><span class="chip chip--ok">Negligible</span></td></tr>
+                <tr><th scope="row">Humidity</th><td>Relative humidity at 763 °C is close to zero, so no humidity interlock is needed.</td><td><span class="chip chip--ok">OK</span></td></tr>
+                <tr><th scope="row">Materials</th><td>Nickel superalloys (Haynes 282, Inconel 625) are rated well above 763 °C; alumina is good beyond 1,000 °C.</td><td><span class="chip chip--ok">OK</span></td></tr>
+                <tr><th scope="row">Thermal expansion</th><td>Nickel alloy grows about 1% from cold. Ceramic spacers hold the gaps, but the ring must slide relative to the casing.</td><td><span class="chip chip--task">Engineering task</span></td></tr>
+                <tr><th scope="row">Sheet vibration</th><td>Dynamic pressure is only 3 kPa, but engine vibration is high. Spacers about every 50 mm keep panels stiff.</td><td><span class="chip chip--task">Rig test</span></td></tr>
+                <tr><th scope="row">HV feedthroughs</th><td>34 kV through a 44 bar, 763 °C casing wall needs sealed ceramic bushings.</td><td><span class="chip chip--risk">Development risk</span></td></tr>
+                <tr><th scope="row">Occasional sparks</th><td>Industrial precipitators spark routinely. A current-limited supply cuts and restores voltage in milliseconds.</td><td><span class="chip chip--ok">Standard practice</span></td></tr>
+                <tr><th scope="row">Corona at 44 bar</th><td>Published stable high-pressure corona reaches 35.5 bar.</td><td><span class="chip chip--test">Partner-lab test</span></td></tr>
+                <tr><th scope="row">Failure</th><td>Voltage off leaves 75 open gaps. A broken emitter is impossible: the teeth are part of the sheet.</td><td><span class="chip chip--ok">Engine runs as today</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Proven / not proven ===== -->
+    <section class="doc-section" id="proof" aria-labelledby="proof-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>11</b> Proof</p>
+          <h2 id="proof-title">What is proven, and what needs testing</h2>
+          <p class="lede">Calculation settles the physics. Four things need hardware, and the first is the one the Conrad bench cell is built for.</p>
+        </div>
+        <div class="doc-body">
+          <div class="two-lists">
+            <div class="panel">
+              <h3>Proven by calculation</h3>
+              <ul class="tick-list">
+                <li><span>The fields hold <strong>without sparking</strong>, with a 4 to 5× margin.</span></li>
+                <li><span><strong>Corona forms</strong> at the teeth.</span></li>
+                <li><span>Every grain is <strong>charged to about half</strong> its maximum.</span></li>
+                <li><span>Every grain from 0.5 to 10 µm <strong>reaches the slotted wall</strong> within 17 mm.</span></li>
+                <li><span>The cost is small: <strong>0.16% pressure, 129 kg, 19 kW</strong> and +1.4 K while dumping.</span></li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>Needs testing</h3>
+              <ol class="test-list">
+                <li><span><strong>Slit pass rate ε.</strong> The biggest lever: removal runs from 38% at ε = 0.5 to 69% at ε = 0.9. The Conrad bench cell measures it.</span></li>
+                <li><span><strong>Corona at 44 bar.</strong> Tested so far to 35.5 bar.</span></li>
+                <li><span><strong>Hot endurance.</strong> Clogging, vibration and feedthroughs at 763 °C.</span></li>
+                <li><span><strong>Hot-section share of dust damage.</strong> Assumed 75%. It sets the money case and needs overhaul data.</span></li>
+              </ol>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Difference ===== -->
-    <section class="section section--alt" aria-labelledby="diff-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">06</span>Why ARES</p>
-          <h2 id="diff-title">What makes it different</h2>
+    <!-- ===== Money ===== -->
+    <section class="doc-section" id="money" aria-labelledby="money-title">
+      <div class="wrap doc-grid">
+        <div class="head">
+          <p class="kicker"><b>12</b> Money</p>
+          <h2 id="money-title">About <span class="t-brand">$85,000</span> a year per engine</h2>
+          <p class="lede">Planning case, per engine per year. That is about $170,000 a year for each 787. The nominal case gives about $216,000 per engine.</p>
         </div>
-        <div class="grid grid--2">
-          <div class="card reveal">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/><path d="m8.5 12 2.5 2.5L16 9.5"/></svg></span>
-            <h3>Ground-mode core-stream architecture</h3>
-            <p>ARES pairs a stowable, 5mm-pitch micro-gap cassette sized specifically for the turbofan core stream at taxi and idle with an integrated post-landing wash and an optical Dust Exposure Index (DEI) monitor that can also ship standalone.</p>
+        <div class="doc-body">
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Item</th><th class="n">US dollars</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Fewer shop visits (time on wing +27.5%)</th><td class="n t-charge">+217,400</td></tr>
+                <tr><th scope="row">Hardware ($750,000 assumed, over 12 years)</th><td class="n">−62,500</td></tr>
+                <tr><th scope="row">Upkeep</th><td class="n">−30,000</td></tr>
+                <tr><th scope="row">Fuel for the weight (129 kg)</th><td class="n">−24,400</td></tr>
+                <tr><th scope="row">Fuel for the pressure loss (0.16%)</th><td class="n">−12,100</td></tr>
+                <tr><th scope="row">Electrical power</th><td class="n">−2,100</td></tr>
+                <tr><th scope="row">Fuel while dumping (+1.4 K)</th><td class="n">−1,000</td></tr>
+                <tr class="is-key"><th scope="row">Net</th><td class="n">about +85,000</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="card reveal" style="--d:1">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
-            <h3>Four elements working together</h3>
-            <p>Our candidate differentiators centre on four elements: (1) ground-mode operation with an in-flight stowed cassette, (2) a micro-gap multi-channel core cassette, (3) DEI exposure-based maintenance coupling, and (4) post-landing wash integration.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Validation roadmap ===== -->
-    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">07</span>Validation path</p>
-          <h2 id="roadmap-title">From model to engine</h2>
-          <p>Every number on this page comes from first-principles modelling. This is how we plan to prove them, stage by stage.</p>
-        </div>
-        <ol class="roadmap reveal">
-          <li class="is-now">
-            <span class="stage">Stage 0</span>
-            <h3>Simulate</h3>
-            <p><span class="term" tabindex="0">CFD<span class="term-def" role="tooltip"><span class="visually-hidden"> (</span>Computational fluid dynamics: computer simulation of how air, and the dust in it, flows.<span class="visually-hidden">)</span></span></span> with particle tracking of the core inlet and cassette, plus electrostatic modelling of one cell, to refine the screening model.</p>
-          </li>
-          <li>
-            <span class="stage">Stage 1</span>
-            <h3>Bench cell</h3>
-            <p>One 5mm channel, 0.4m long, in a 55m/s dust wind tunnel. Target: ≥60% capture at 2μm, no spark-over at 80% humidity.</p>
-          </li>
-          <li>
-            <span class="stage">Stage 2</span>
-            <h3>Annular sector</h3>
-            <p>A 1/12 sector of the ring with its stow actuator and wash. Target: washing restores ≥95% of clean efficiency.</p>
-          </li>
-          <li>
-            <span class="stage">Stage 3</span>
-            <h3>Full-scale ring</h3>
-            <p>Ground rig or engine test cell at idle, with an engine manufacturer. Targets: ≤1.5% pressure loss, ≤2.5kW, ≤35kg.</p>
-          </li>
-          <li>
-            <span class="stage">Stage 4</span>
-            <h3>In service</h3>
-            <p>A trial with an airline on one engine type, starting with the dust-exposure monitor, which can ship on its own.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== Open challenges ===== -->
-    <section class="section section--alt" id="challenges" aria-labelledby="challenges-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">08</span>Open challenges</p>
-          <h2 id="challenges-title">What we still have to solve</h2>
-          <p>Good engineering means being clear about the hard parts. These are the biggest open questions we are working on.</p>
-        </div>
-        <div class="alt-list">
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Stow mechanism</h3>
-            <p>A moving part in the core inlet must fail safe (stowed) and never create debris. We are comparing a translating ring with bypass doors.</p>
-          </div>
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Pressure loss at idle</h3>
-            <p>~3.6% of core-inlet pressure in the current model. Streamlined entry and exit fairings could bring this to ~1.2kPa.</p>
-          </div>
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Humidity, rain &amp; ice</h3>
-            <p>Humid, dusty air reduces the margin before spark-over, and water can short the plates. The supply is current-limited and shuts off when wet.</p>
-          </div>
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Ozone</h3>
-            <p>Corona discharge makes a little ozone. We need to measure it and make sure none reaches cabin air.</p>
-          </div>
-          <div class="alt-item reveal">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Certification</h3>
-            <p>Any engine modification needs the airworthiness authority and the engine manufacturer involved early, which is why we are seeking industry partners.</p>
-          </div>
+          <p class="fine" style="margin-top:0">The saving assumes 75% of dust damage is in the hot section. Calculations are in our Python models ares_core_proof.py, ares_core.py and wholecore_model.py.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== Who it's for ===== -->
-    <section class="section" id="market" aria-labelledby="who-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">09</span>Who it's for</p>
-          <h2 id="who-title">Built for dusty skies</h2>
-          <p>Everyone who flies, builds or maintains engines in dust-prone regions stands to benefit from less contamination, better maintenance planning and potentially lower lifecycle costs.</p>
+    <!-- ===== Closing call to action ===== -->
+    <section class="closing" aria-labelledby="ares-close-title">
+      <div class="wrap close-band">
+        <div>
+          <p class="kicker"><b>13</b> Work with us</p>
+          <h2 id="ares-close-title">Test ARES-Core <span class="t-brand">with us</span></h2>
         </div>
-        <p class="swipe-hint" aria-hidden="true">Swipe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
-        <div class="grid grid--3 snap-row">
-          <div class="card segment-card reveal">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
-            <h3>Airlines</h3>
-            <p>Operators flying in dust-prone regions, where engines face the heaviest exposure.</p>
-          </div>
-          <div class="card segment-card reveal" style="--d:1">
-            <span class="badge">Early adopter</span>
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C12 6.8 14.2 4.3 15.8 3.3"/><path d="M13.9 10.9C16.5 9.4 19.8 10.1 21.4 11.1"/><path d="M13.9 13.1C16.5 14.6 17.5 17.8 17.4 19.7"/><path d="M12 14.2C12 17.2 9.8 19.7 8.2 20.7"/><path d="M10.1 13.1C7.5 14.6 4.2 13.9 2.6 12.9"/><path d="M10.1 10.9C7.5 9.4 6.5 6.2 6.6 4.3"/></svg></span>
-            <h3>Engine manufacturers</h3>
-            <p>The first partners we are seeking, to help test, validate and integrate ARES with their engines.</p>
-          </div>
-          <div class="card segment-card reveal" style="--d:2">
-            <span class="badge">Early adopter</span>
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
-            <h3>MRO providers</h3>
-            <p>Maintenance, Repair and Overhaul teams who can use exposure data to plan inspections and cleaning.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Metrics ===== -->
-    <section class="section section--alt" aria-labelledby="metrics-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-num">10</span>Key metrics &amp; targets</p>
-          <h2 id="metrics-title">How we'll measure success</h2>
-          <p>Screening design-point targets and the validation metrics we will track from bench cell to engine test bed.</p>
-        </div>
-        <ul class="metrics">
-          <li class="metric reveal"><span>01</span><span class="metric-text">Fine-particle capture: 62% at 2μm, 89% at 5μm (nominal idle)</span></li>
-          <li class="metric reveal" style="--d:1"><span>02</span><span class="metric-text">Core dust per flight: reduced ~69% (12.8g to 3.9g on a 0.3mg/m³ day)</span></li>
-          <li class="metric reveal" style="--d:2"><span>03</span><span class="metric-text">Idle pressure loss: ~3.6kPa (~1.2kPa target with streamlined fairings)</span></li>
-          <li class="metric reveal" style="--d:3"><span>04</span><span class="metric-text">Electrical power: ~2.3kW per engine at j = 10mA/m² (2.5kV)</span></li>
-          <li class="metric reveal"><span>05</span><span class="metric-text">Installed mass: ~35kg per engine (92m² of 50μm titanium collector foil)</span></li>
-          <li class="metric reveal" style="--d:1"><span>06</span><span class="metric-text">Fail-safe stow &amp; arc/wet inhibit before take-off power</span></li>
-          <li class="metric reveal" style="--d:2"><span>07</span><span class="metric-text">Post-landing wash: ~30L rinse restoring ≥95% clean efficiency</span></li>
-          <li class="metric reveal" style="--d:3"><span>08</span><span class="metric-text">DEI correlation with <span class="term" tabindex="0">borescope<span class="term-def" role="tooltip"><span class="visually-hidden"> (</span>Borescope: a thin camera passed inside an engine to inspect it without taking it apart.<span class="visually-hidden">)</span></span></span> findings and engine wear</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="ares-cta-title">
-      <div class="container">
-        <div class="cta-band reveal">
-          <p class="eyebrow">Work with us</p>
-          <h2 id="ares-cta-title">Interested in ARES?</h2>
-          <p>We are looking to connect with engine manufacturers, MRO providers and anyone who wants to help us test and validate the system.</p>
+        <div>
+          <p class="lede">Our next step is the bench cell for the slit pass rate. After that we need corona tests at 44 bar, a hot rig, and overhaul data from engine makers and MROs.</p>
           <div class="btn-row">
-            <a href="contact.html" class="btn btn--primary" id="ares-cta-bottom">Get in touch
+            <a href="contact.html" class="btn btn--primary" id="ares-close-partner">Partner with us
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="about.html" class="btn" id="ares-cta-team">Meet the team</a>
+            <a href="about.html" class="btn" id="ares-close-team">Meet the team</a>
           </div>
         </div>
       </div>
@@ -832,20 +650,20 @@
 
   <!-- @include footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="wrap footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="brand" aria-label="Aerovation home">
-          <svg class="brand-mark" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/></svg>
-          <span>Aerovation</span>
+          <svg class="brand-mark" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/></svg>
+          <span class="brand-text"><span class="brand-name">Aerovation</span></span>
         </a>
-        <p>Less contamination - more elevation.</p>
+        <p>Less contamination - more elevation. Five sixth-form students in Oxford building ARES-Core for the Conrad Challenge.</p>
       </div>
       <div>
         <p class="footer-title">Pages</p>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="ares.html">ARES</a></li>
-          <li><a href="about.html">About us</a></li>
+          <li><a href="ares.html">ARES-Core data</a></li>
+          <li><a href="about.html">Team</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -853,18 +671,20 @@
         <p class="footer-title">Follow</p>
         <ul class="footer-links">
           <li><a href="mailto:aerovation@oxf.gdst.net">aerovation@oxf.gdst.net</a></li>
-          <li><span class="soon">Instagram coming soon</span></li>
+          <li><span>Instagram coming soon</span></li>
           <li><a href="https://conrad.spacecenter.org/" target="_blank" rel="noopener">Conrad Challenge</a></li>
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <p>© 2026 Aerovation. All rights reserved.</p>
-      <p>ARES concept design v1 · Site updated November 2026</p>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Aerovation</p>
+      <p>ARES-Core physics proof, 26 November 2026 · Site updated November 2026</p>
     </div>
+    <div class="wrap footer-word" aria-hidden="true">ARES-Core</div>
   </footer>
   <!-- @end footer -->
 
-  <script src="assets/js/main.js?v=713dcf2a" defer></script>
+  <script src="assets/js/main.js?v=c8e3fb53" defer></script>
 </body>
+
 </html>

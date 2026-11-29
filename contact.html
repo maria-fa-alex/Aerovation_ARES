@@ -5,11 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Contact | Aerovation</title>
-  <meta name="description" content="Get in touch with Aerovation about ARES, partnerships, testing or press enquiries.">
-  <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Contact Aerovation about ARES-Core: partner labs, engine makers, MROs, airlines, press and Conrad Challenge judges.">
   <meta property="og:title" content="Contact | Aerovation">
-  <meta property="og:description" content="Get in touch with the team behind ARES.">
+  <meta property="og:description" content="Contact the team behind ARES-Core.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aerovation.uk/contact.html">
   <meta property="og:site_name" content="Aerovation">
@@ -20,13 +18,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://aerovation.uk/contact.html">
   <!-- @include head -->
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080b">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/rajdhani-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function () { var d = document.documentElement; d.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t) d.setAttribute("data-theme", t); } catch (e) { } })();</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=e89ee2a7">
+  <link rel="preload" href="assets/fonts/rajdhani-600.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function () { var d = document.documentElement; d.classList.add("js"); try { if (localStorage.getItem("theme") === "light") { d.setAttribute("data-theme", "light"); document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f2f0eb"); } } catch (e) { } })();</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=d8657c70">
   <!-- @end head -->
 </head>
 
@@ -35,36 +34,30 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Aerovation home">
-        <svg class="brand-mark" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/></svg>
-        <span>Aerovation</span>
-      </a>
-      <nav class="header-nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="ares.html">ARES</a>
-        <a href="about.html">About us</a>
-        <a href="contact.html" class="nav-cta" aria-current="page">Contact</a>
-      </nav>
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme" data-tooltip="Switch colour theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
-      </div>
-    </div>
-    <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
+    <a href="index.html" class="brand" aria-label="Aerovation home">
+      <svg class="brand-mark" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/></svg>
+      <span class="brand-text"><span class="brand-name">Aerovation</span><span class="brand-role">ARES-Core · Conrad Challenge</span></span>
+    </a>
+    <nav class="pills" aria-label="Primary">
+      <a class="pill" href="ares.html">ARES-Core data</a>
+      <a class="pill" href="about.html">Team</a>
+      <a class="pill pill--solid" href="contact.html" aria-current="page">Contact</a>
+      <button class="pill pill--icon theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
   </header>
 
-  <!-- Phones: app-style tab bar (hidden from 768px up, where the header links show) -->
+  <!-- Phones: app-style tab bar (the header links hide below 768px) -->
   <nav class="tabbar" aria-label="Primary">
     <a href="index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
       <span>Home</span>
     </a>
     <a href="ares.html">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C12 6.8 14.2 4.3 15.8 3.3"/><path d="M13.9 13.1C16.5 14.6 17.5 17.8 17.4 19.7"/><path d="M10.1 13.1C7.5 14.6 4.2 13.9 2.6 12.9"/></svg>
-      <span>ARES</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.8"/></svg>
+      <span>Data</span>
     </a>
     <a href="about.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17" cy="8.5" r="2.8"/><path d="M17.5 14c2.4.3 4 2.3 4 5.5"/></svg>
@@ -79,59 +72,38 @@
 
   <main id="main">
     <section class="page-hero" aria-labelledby="contact-title">
-      <div class="container">
-        <p class="eyebrow reveal">Contact</p>
-        <h1 id="contact-title" class="reveal" style="--d:1">Get in <span class="text-grad">touch</span></h1>
-        <p class="lead reveal" style="--d:2">Interested in partnering, testing or simply learning more about ARES? We
-          would love to hear from you.</p>
+      <div class="wrap" data-enter>
+        <h1 id="contact-title">Partner with us on <span class="t-brand">ARES-Core</span></h1>
+        <p class="lede">We need a lab for corona tests at 44 bar, a hot rig for endurance, and engine and overhaul data. Pick the topic that fits and your email opens with the subject filled in.</p>
+        <ul class="contact-lines">
+          <li><span>Email</span><div class="copy-row"><a href="mailto:aerovation@oxf.gdst.net">aerovation@oxf.gdst.net</a><button class="copy" type="button" data-copy="aerovation@oxf.gdst.net" aria-label="Copy the email address"><svg class="copy-a" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="9" height="9" rx="2"/><path d="M4 12.5V5.5A1.5 1.5 0 0 1 5.5 4h7"/></svg><svg class="copy-b" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5 8 14l7.5-8"/></svg><span class="copy-label">Copy</span></button><span class="copy-status visually-hidden" aria-live="polite"></span></div></li>
+          <li><span>Instagram</span><b>Coming soon</b></li>
+          <li><span>Based in</span><b>Oxford, United Kingdom</b></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section" aria-label="Contact details">
-      <div class="container">
-        <div class="grid grid--3 contact-info reveal">
-          <a href="mailto:aerovation@oxf.gdst.net" class="card card--hover contact-item">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-            <div><strong>Email</strong><span>aerovation@oxf.gdst.net</span></div>
-          </a>
-          <div class="card contact-item">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
-            <div><strong>Instagram</strong><span>Coming soon</span></div>
-          </div>
-          <div class="card contact-item">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-            <div><strong>Based in</strong><span>Oxford, United Kingdom</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" aria-labelledby="topics-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">What to write about</p>
+    <section class="section section--raised" id="topics" aria-labelledby="topics-title">
+      <div class="wrap">
+        <div class="head">
+          <p class="kicker">Topics</p>
           <h2 id="topics-title">How you can help</h2>
-          <p>Pick the one that fits and your email will open with the subject filled in.</p>
         </div>
-        <p class="swipe-hint" aria-hidden="true">Swipe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
-        <div class="topic-list grid snap-row">
-          <a class="card card--hover reveal" href="mailto:aerovation@oxf.gdst.net?subject=ARES%20-%20Industry%20partnership" id="topic-industry">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8C12 6.8 14.2 4.3 15.8 3.3"/><path d="M13.9 13.1C16.5 14.6 17.5 17.8 17.4 19.7"/><path d="M10.1 13.1C7.5 14.6 4.2 13.9 2.6 12.9"/></svg></span>
-            <h3>Engine makers, MROs &amp; airlines</h3>
-            <p>Engine data, maintenance experience or dust-exposure records would help us replace assumptions with real numbers.</p>
-            <span class="link-arrow">Email us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="contact-grid">
+          <a class="panel topic" href="mailto:aerovation@oxf.gdst.net?subject=ARES-Core%20-%20Engine%20and%20overhaul%20data" id="topic-industry">
+            <div class="topic-head"><span class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.8"/></svg></span><h3>Engine makers, MROs and airlines</h3></div>
+            <p>Overhaul data on how much dust damage sits in the hot section would replace the one assumption our money case rests on.</p>
+            <span class="link">Email about data <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="card card--hover reveal" style="--d:1" href="mailto:aerovation@oxf.gdst.net?subject=ARES%20-%20Testing%20and%20research" id="topic-testing">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></span>
-            <h3>Universities &amp; test facilities</h3>
-            <p>Access to CFD expertise, a dust wind tunnel or a humidity chamber would move us to our first bench test.</p>
-            <span class="link-arrow">Email us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <a class="panel topic" href="mailto:aerovation@oxf.gdst.net?subject=ARES-Core%20-%20Testing%20and%20research" id="topic-testing">
+            <div class="topic-head"><span class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></span><h3>Universities and test labs</h3></div>
+            <p>A high-pressure corona rig at 44 bar, a hot endurance rig at 763 °C, or help with our bench cell for the slit pass rate.</p>
+            <span class="link">Email about testing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="card card--hover reveal" style="--d:2" href="mailto:aerovation@oxf.gdst.net?subject=ARES%20-%20General%20enquiry" id="topic-general">
-            <span class="segment-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.6A8.5 8.5 0 1 1 21 12z"/></svg></span>
-            <h3>Press, judges &amp; everyone else</h3>
-            <p>Questions about ARES, the team or our Conrad Challenge journey. We would love to hear from you.</p>
-            <span class="link-arrow">Email us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <a class="panel topic" href="mailto:aerovation@oxf.gdst.net?subject=ARES-Core%20-%20General%20enquiry" id="topic-general">
+            <div class="topic-head"><span class="topic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.6A8.5 8.5 0 1 1 21 12z"/></svg></span><h3>Press, judges and everyone else</h3></div>
+            <p>Questions about ARES-Core, the team or our Conrad Challenge entry.</p>
+            <span class="link">Email a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
         </div>
       </div>
@@ -140,20 +112,20 @@
 
   <!-- @include footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
+    <div class="wrap footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="brand" aria-label="Aerovation home">
-          <svg class="brand-mark" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/></svg>
-          <span>Aerovation</span>
+          <svg class="brand-mark" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--fill, var(--bg))" stroke-width="1.8"/></svg>
+          <span class="brand-text"><span class="brand-name">Aerovation</span></span>
         </a>
-        <p>Less contamination - more elevation.</p>
+        <p>Less contamination - more elevation. Five sixth-form students in Oxford building ARES-Core for the Conrad Challenge.</p>
       </div>
       <div>
         <p class="footer-title">Pages</p>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="ares.html">ARES</a></li>
-          <li><a href="about.html">About us</a></li>
+          <li><a href="ares.html">ARES-Core data</a></li>
+          <li><a href="about.html">Team</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
@@ -161,19 +133,20 @@
         <p class="footer-title">Follow</p>
         <ul class="footer-links">
           <li><a href="mailto:aerovation@oxf.gdst.net">aerovation@oxf.gdst.net</a></li>
-          <li><span class="soon">Instagram coming soon</span></li>
+          <li><span>Instagram coming soon</span></li>
           <li><a href="https://conrad.spacecenter.org/" target="_blank" rel="noopener">Conrad Challenge</a></li>
         </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <p>© 2026 Aerovation. All rights reserved.</p>
-      <p>ARES concept design v1 · Site updated November 2026</p>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Aerovation</p>
+      <p>ARES-Core physics proof, 26 November 2026 · Site updated November 2026</p>
     </div>
+    <div class="wrap footer-word" aria-hidden="true">ARES-Core</div>
   </footer>
   <!-- @end footer -->
 
-  <script src="assets/js/main.js?v=713dcf2a" defer></script>
+  <script src="assets/js/main.js?v=c8e3fb53" defer></script>
 </body>
 
 </html>

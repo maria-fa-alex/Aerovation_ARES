@@ -6,25 +6,29 @@
   <title>Page not found | Aerovation</title>
   <meta name="description" content="This page could not be found.">
   <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07080b">
   <!-- Root-absolute paths: the site is served from the custom domain root (see CNAME),
-       so these work at any missing URL, however deep. -->
+       so these work at any missing URL, however deep. The ?v= value is updated by tools/build.py. -->
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t)d.setAttribute("data-theme",t);}catch(e){}})();</script>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=15">
+  <script>(function () { var d = document.documentElement; try { if (localStorage.getItem("theme") === "light") d.setAttribute("data-theme", "light"); } catch (e) { } })();</script>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=d8657c70">
 </head>
 <body>
-  <main class="not-found" id="main">
-    <div>
-      <a href="/" aria-label="Aerovation home"><img src="/assets/img/favicon.svg" alt="" width="64" height="64" style="margin:0 auto 1.4rem"></a>
-      <p class="big text-grad">404</p>
-      <h1>Lost in the dust</h1>
-      <p class="lead" style="margin-inline:auto">We couldn't find that page. It may have moved, or the link may be wrong.</p>
+  <main class="nf" id="main">
+    <canvas class="nf-canvas" aria-hidden="true"></canvas>
+    <div class="nf-body">
+      <a href="/" aria-label="Aerovation home"><svg class="brand-mark" viewBox="0 0 100 100" width="56" height="56" aria-hidden="true" focusable="false"><path d="M27.89 25.57 A38 38 0 1 1 27.89 74.43" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><path d="M35.93 32.32 A27.5 27.5 0 1 1 35.93 67.68" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M43.98 39.07 A17 17 0 1 1 43.98 60.93" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><circle cx="57" cy="50" r="6" fill="currentColor"/><line x1="4" y1="41" x2="24" y2="41" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="9" y1="50" x2="31" y2="50" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><line x1="4" y1="59" x2="24" y2="59" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" opacity=".55"/><circle cx="77.14" cy="17.77" r="4.6" fill="#22C3DB" style="stroke:var(--bg)" stroke-width="1.8"/><circle cx="73.93" cy="71.67" r="4.6" fill="#22C3DB" style="stroke:var(--bg)" stroke-width="1.8"/><circle cx="72.97" cy="44.19" r="4.6" fill="#22C3DB" style="stroke:var(--bg)" stroke-width="1.8"/></svg></a>
+      <p class="big">4<span>0</span>4</p>
+      <h1>This page went through a slit</h1>
+      <p class="lede">We couldn't find it. It may have moved, or the link may be wrong.</p>
       <div class="btn-row">
-        <a href="/" class="btn btn--primary" id="nf-home">Back to home</a>
-        <a href="/ares.html" class="btn" id="nf-ares">Discover ARES</a>
+        <a href="/" class="btn btn--primary" id="nf-home">Back to the home page</a>
+        <a href="/ares.html" class="btn" id="nf-ares">Read the technical data</a>
       </div>
     </div>
   </main>
+  <script src="/assets/js/nf.js?v=281b4ec5" defer></script>
 </body>
 </html>
