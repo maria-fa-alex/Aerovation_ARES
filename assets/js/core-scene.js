@@ -1,9 +1,9 @@
-/* ARES-Core scene (index.html)
-   A see-through model of ARES-Core behind the HP compressor, drawn on a 2D canvas
+/* ARES scene (index.html)
+   A see-through model of ARES behind the HP compressor, drawn on a 2D canvas
    with a small perspective camera. The page scroll moves the camera through the
    chapters in the pinned section; sand grains (orange) flow through, pick up charge
    (cyan) in the charge stage, drift to the slotted walls in the push stage and leave
-   through the slits. Geometry follows the ARES-Core design (metres): charge stage
+   through the slits. Geometry follows the ARES design (metres): charge stage
    z 0-0.06, push stage z 0.06-0.14, 75 ring gaps between r 0.27 and 0.53.
    The visual timescale is slowed down about 400x; ring counts thin out on small
    screens. Captions, counter and rail live in the HTML and are updated here. */
@@ -503,7 +503,7 @@
       }
     }
 
-    // --- ARES-Core: push stage sheets (HV and slotted earthed, alternating)
+    // --- ARES: push stage sheets (HV and slotted earthed, alternating)
     var hv = new Batch(), earth = new Batch(), shell = new Batch();
     var step = SHEET_STEP * (w[3] > 0.5 ? 1 : 1);
     for (var i = 0; i <= NGAP; i += step) {
@@ -557,7 +557,7 @@
     if (C.font) {
       var la = w[1];
       label("HP compressor", "6 stages, pressure ratio 6.5", 0, 0.47, -0.36, -40, -70, la);
-      label("ARES-Core", "763 °C · 44 bar · 14 cm long", 0, R_OUT, 0.07, 30, -84, la);
+      label("ARES", "763 °C · 44 bar · 14 cm long", 0, R_OUT, 0.07, 30, -84, la);
       label("Combustor", "", 0, 0.52, 0.4, 44, -30, la);
       var lc = w[2];
       var rEm = R_IN + 20.5 * CH_PITCH;

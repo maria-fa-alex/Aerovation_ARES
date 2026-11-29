@@ -1,6 +1,7 @@
-/* Aerovation / ARES-Core: shared site behaviour
-   Theme switch, header state, charts that draw in once, the sand budget switch,
-   the slit pass-rate calculator and the data page's section nav. */
+/* Aerovation / ARES: shared site behaviour
+   Smooth scrolling, theme switch, header state, the back light that follows the mouse,
+   charts that draw in once, the sand budget switch, the slit pass-rate calculator
+   and the data page's section nav. */
 (function () {
   "use strict";
 
@@ -11,7 +12,7 @@
      The wheel sets a target and the page glides to it. Keyboard, scrollbar, touch
      and find-in-page scroll natively; any of them stops a glide in progress.
      Off for touch screens and for reduced-motion users. Exposed as window.aresScroll
-     so the ARES-Core scene and in-page links can glide too. */
+     so the ARES scene and in-page links can glide too. */
   window.aresScroll = (function () {
     var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (reduce || !fine || !window.requestAnimationFrame) return null;
@@ -124,6 +125,139 @@
   }, { passive: true });
   onScroll();
 
+  /* ---------- Back light: a soft light behind the page that follows the mouse ----------
+     A wide orange glow trails the pointer and a small cyan core leads it, like a
+     charged grain pulling sand behind it. A click charges both for a moment, and
+     they brighten a little over anything you can click. Only transform and opacity
+     change, so the page never repaints for it. When the mouse leaves the window the
+     light drifts back to the top right and dims to half. On touch screens a tap
+     moves it; for reduced-motion users it stands still. */
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  (function () {
+    var bl = document.createElement("div");
+    bl.className = "backlight";
+    bl.setAttribute("aria-hidden", "true");
+    bl.innerHTML = '<i class="bl-warm"></i><i class="bl-cool"></i>';
+    document.body.insertBefore(bl, document.body.firstChild);
+    var warm = bl.firstChild, cool = bl.lastChild;
+    var art = document.querySelector(".page-hero-art svg");
+    var W = window.innerWidth, H = window.innerHeight;
+    function homeX() { return W * 0.78; }
+    function homeY() { return H * 0.22; }
+    var tx = homeX(), ty = homeY(), wx = tx, wy = ty, cx = tx, cy = ty;
+    var pulse = 0, lift = 0, liftT = 0, away = true, raf = 0, last = 0;
+    // At rest (before the mouse moves, after it leaves, on touch screens) the light
+    // burns at half strength; it comes up to full while you are steering it.
+    var REST = 0.45, live = REST, liveT = REST;
+
+    function paint() {
+      warm.style.transform = "translate3d(" + wx.toFixed(1) + "px," + wy.toFixed(1) + "px,0) translate(-50%,-50%) scale(" + (1 + 0.1 * pulse).toFixed(3) + ")";
+      warm.style.opacity = Math.min(1, live * (0.8 + 0.14 * lift) + 0.2 * pulse).toFixed(3);
+      cool.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0) translate(-50%,-50%) scale(" + (1 + 0.6 * pulse).toFixed(3) + ")";
+      cool.style.opacity = Math.min(1, live * (0.65 + 0.3 * lift) + 0.35 * pulse).toFixed(3);
+      if (art) {
+        art.style.setProperty("--art-x", ((wx / W - 0.5) * -26).toFixed(1) + "px");
+        art.style.setProperty("--art-y", ((wy / H - 0.5) * -16).toFixed(1) + "px");
+      }
+    }
+    function step(now) {
+      var dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      var kw = 1 - Math.exp(-dt * 2.4), kc = 1 - Math.exp(-dt * 6.5);
+      wx += (tx - wx) * kw; wy += (ty - wy) * kw;
+      cx += (tx - cx) * kc; cy += (ty - cy) * kc;
+      pulse *= Math.exp(-dt * 3.2);
+      lift += (liftT - lift) * (1 - Math.exp(-dt * 6));
+      live += (liveT - live) * (1 - Math.exp(-dt * 2));
+      paint();
+      var moving = Math.abs(tx - wx) + Math.abs(ty - wy) + Math.abs(tx - cx) + Math.abs(ty - cy) > 0.6;
+      if (moving || pulse > 0.004 || Math.abs(liftT - lift) > 0.004 || Math.abs(liveT - live) > 0.004) raf = requestAnimationFrame(step);
+      else { raf = 0; last = 0; }
+    }
+    function kick() { if (!raf && !document.hidden) raf = requestAnimationFrame(step); }
+    function aim(x, y) { tx = x; ty = y; kick(); }
+
+    paint();
+    window.addEventListener("resize", function () {
+      W = window.innerWidth; H = window.innerHeight;
+      if (reduce) { tx = wx = cx = homeX(); ty = wy = cy = homeY(); paint(); }
+      else if (away) aim(homeX(), homeY());
+    });
+    if (reduce) return;
+
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      away = false; liveT = 1;
+      aim(e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener("pointerover", function (e) {
+      if (e.pointerType === "touch") return;
+      var on = e.target.closest && e.target.closest("a, button, summary, label, input, .panel, .check") ? 1 : 0;
+      if (on !== liftT) { liftT = on; kick(); }
+    }, { passive: true });
+    document.addEventListener("mouseout", function (e) {
+      if (e.relatedTarget) return;
+      away = true; liftT = 0; liveT = REST;
+      aim(homeX(), homeY());
+    });
+    // A click charges the light; on touch screens a tap (not a scroll) moves it there.
+    window.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch" || e.button !== 0) return;
+      pulse = 1; aim(e.clientX, e.clientY);
+    }, { passive: true });
+    window.addEventListener("pointerup", function (e) {
+      if (e.pointerType !== "touch") return;
+      away = false; pulse = 1; aim(e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
+      else kick();
+    });
+  })();
+
+  /* ---------- The same light on card edges and the footer wordmark (desktop) ----------
+     Cards near the mouse catch its light on their border, and the big outlined
+     "ARES" in the footer fills with orange under it. Only cards on screen are
+     measured, once per frame at most. */
+  if (finePointer) (function () {
+    var els = [].slice.call(document.querySelectorAll(".panel, .check"));
+    var word = document.querySelector(".footer-word");
+    if (word) els.push(word);
+    if (!els.length) return;
+    var R = 440, px = -1e4, py = -1e4, queued = false;
+    var onScreen = els.map(function () { return !("IntersectionObserver" in window); });
+    var dark = els.map(function () { return true; });
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { onScreen[els.indexOf(en.target)] = en.isIntersecting; });
+      }, { rootMargin: "120px 0px" });
+      els.forEach(function (el) { io.observe(el); });
+    }
+    function paint() {
+      queued = false;
+      for (var i = 0; i < els.length; i++) {
+        if (!onScreen[i]) continue;
+        var el = els[i], r = el.getBoundingClientRect(), x = px - r.left, y = py - r.top;
+        var off = x < -R || y < -R || x > r.width + R || y > r.height + R;
+        if (off && dark[i]) continue;
+        dark[i] = off;
+        var isWord = el === word;
+        el.style.setProperty(isWord ? "--fx" : "--px", (off ? -9999 : Math.round(x)) + "px");
+        el.style.setProperty(isWord ? "--fy" : "--py", (off ? -9999 : Math.round(y)) + "px");
+      }
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      px = e.clientX; py = e.clientY; queue();
+    }, { passive: true });
+    window.addEventListener("scroll", queue, { passive: true });
+    document.addEventListener("mouseout", function (e) {
+      if (e.relatedTarget) return;
+      px = py = -1e4; queue();
+    });
+  })();
+
   /* ---------- Charts draw in once when they come into view ---------- */
   var growEls = document.querySelectorAll(".grow");
   if ("IntersectionObserver" in window && !reduce) {
@@ -142,8 +276,8 @@
   }
 
   /* ---------- Flight sand budget: planning or nominal case (index.html) ----------
-     Sand into the core per dusty flight, per engine, and the share ARES-Core removes
-     in each phase for 3 um fragmented sand (ARES-Core physics proof, 26 Nov 2026). */
+     Sand into the core per dusty flight, per engine, and the share ARES removes
+     in each phase for 3 um fragmented sand (ARES physics proof, 26 Nov 2026). */
   var budget = document.querySelector("[data-budget]");
   if (budget) {
     var PHASES = { idle: 10.1, takeoff: 4.5, climb: 9.5 };
@@ -177,7 +311,7 @@
      Flight-total removal in the model is close to proportional to the slit pass
      rate e: planning case 38% at e 0.5, 46% at 0.6, 57.5% at 0.75 and 69% at 0.9
      (k = 0.767); nominal case 92.1% at e 0.95 (k = 0.9695). About 24 g of sand
-     reaches the combustor on a dusty flight without ARES-Core. */
+     reaches the combustor on a dusty flight without ARES. */
   var calc = document.getElementById("calc");
   if (calc) {
     var eps = document.getElementById("calc-eps");
