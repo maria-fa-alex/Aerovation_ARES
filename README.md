@@ -71,7 +71,7 @@ Then open http://localhost:8080. (Opening the HTML files directly from disk will
 - **Team photos:** put them in `assets/img/team/` and follow the comment above the team list in `about.html` (each avatar's initial can be swapped for an `<img>`).
 - **New numbers from the model:** the home page facts and charts are in `index.html`; the per-phase capture values for the sand budget and the calculator's fit are at the top of their blocks in `assets/js/main.js`; the tables are in `ares.html`. Keep them in step.
 - **The scene:** camera positions per chapter are the `KEYS` list near the top of `assets/js/core-scene.js`; chapter text is in `index.html`.
-- **Instagram:** when the account is live, update `partials/footer.html` and `contact.html`, and run the build.
+- **Instagram:** the account is [@aerovation_ares](https://www.instagram.com/aerovation_ares/); its link sits in `partials/footer.html` and `contact.html`.
 - **Visitor statistics (optional):** a privacy-friendly service such as GoatCounter needs an account; once you have one, add its script tag to `partials/head.html` and run the build.
 
 ---
