@@ -324,7 +324,7 @@
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
       if (p.state === 2) {
-        // Dumping: out along a duct towards the IP8 bleed.
+        // Dumping: out along a duct towards the bypass.
         p.u += dt * 0.7;
         if (p.u >= 1) { spawn(p, p.focus, false); }
         continue;
@@ -370,7 +370,7 @@
     }
   }
 
-  // Where a dumping grain is: plenum exit -> manifold ring -> duct to the IP8 bleed.
+  // Where a dumping grain is: plenum exit -> manifold ring -> dump duct to the bypass.
   function dumpPos(p) {
     var u = p.u, r, th, z;
     if (u < 0.35) {
@@ -533,7 +533,7 @@
     if (glow) stroke(emit, C.charge, 0.09 * eg, 0.04 * eg, 6);
     stroke(emit, C.charge, 0.75 * eg, 0.35 * eg, thin + 0.3 * w[2]);
 
-    // --- Dump path: manifold ring and ducts to the IP8 bleed (chapter 5)
+    // --- Dump path: manifold ring and dump ducts to the bypass (chapter 5)
     var dumpA = 0.1 + 0.9 * w[4];
     var man = new Batch();
     addRing(man, R_MAN, Z_MAN);
@@ -557,21 +557,21 @@
     if (C.font) {
       var la = w[1];
       label("HP compressor", "6 stages, pressure ratio 6.5", 0, 0.47, -0.36, -40, -70, la);
-      label("ARES", "763 °C · 44 bar · 14 cm long", 0, R_OUT, 0.07, 30, -84, la);
+      label("ARES", "720 °C · 44 bar · 14 cm long", 0, R_OUT, 0.07, 30, -84, la);
       label("Combustor", "", 0, 0.52, 0.4, 44, -30, la);
       var lc = w[2];
       var rEm = R_IN + 20.5 * CH_PITCH;
-      label("Toothed emitters", "33.7 kV, 0.1 mm tips", rEm * Math.cos(0.5), rEm * Math.sin(0.5), 0.03, 46, -46, lc);
+      label("Toothed emitters", "−34.8 kV, 0.1 mm tips", rEm * Math.cos(0.5), rEm * Math.sin(0.5), 0.03, 46, -46, lc);
       label("Charge stage", "6 cm", -R_OUT * 0.7071, -R_OUT * 0.7071, 0.0, -40, 60, lc);
       var ld = w[3];
       var xs = 0.004;
-      label("HV sheet", "14 kV", xs, gapR(G_FOCUS + 2, 0), 0.084, 30, -40, ld);
+      label("HV sheet", "−14.6 kV", xs, gapR(G_FOCUS + 2, 0), 0.084, 30, -40, ld);
       label("Slotted earthed sheet", "0.5 mm slits, 30% open", xs, gapR(G_FOCUS + 5, 0), 0.1, 30, -40, ld);
-      label("2 mm gap", "7 MV/m across it", xs, gapR(G_FOCUS - 2, 0.5), 0.112, 34, 44, ld);
-      label("Toothed emitter", "33.7 kV", xs, R_IN + 16.5 * CH_PITCH, 0.05, 24, -70, ld);
+      label("2 mm gap", "7.3 MV/m across it", xs, gapR(G_FOCUS - 2, 0.5), 0.112, 34, 44, ld);
+      label("Toothed emitter", "−34.8 kV", xs, R_IN + 16.5 * CH_PITCH, 0.05, 24, -70, ld);
       var le = w[4];
       label("Manifold", "sand and 0.1% of the core air", R_MAN * Math.cos(2.4), R_MAN * Math.sin(2.4), Z_MAN, -30, -56, le);
-      label("To the IP8 bleed", "then out into the bypass", 0.7 * 0.7071, -0.7 * 0.7071, Z_MAN - 0.04, 40, 36, le);
+      label("Dump duct", "out into the bypass", 0.7 * 0.7071, -0.7 * 0.7071, Z_MAN - 0.04, 40, 36, le);
     }
   }
 
