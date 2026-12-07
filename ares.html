@@ -165,7 +165,7 @@
             <div><dt>Push voltage and field</dt><dd>−14.6 kV, 7.3 MV/m; rounded slit edges</dd></div>
             <div><dt>Slits</dt><dd>0.5 mm wide, 30% open, into a hollow plenum</dd></div>
             <div><dt>Dump flow</dt><dd>0.1% of core air (0.12 kg/s) through a dump duct to the bypass; routing still to be designed</dd></div>
-            <div><dt>Control</dt><dd>ARES-Sense dust sensor; on only in dust below 20,000 ft</dd></div>
+            <div><dt>Control</dt><dd>ARES-Sense dust sensor; take-off and landing only: on in dust below 3,000 ft</dd></div>
             <div><dt>Sheets</dt><dd>0.3 mm Haynes 282 nickel superalloy, creep strength to 927 °C; walls run at about 720 °C</dd></div>
             <div><dt>Insulators</dt><dd>Alumina</dd></div>
           </dl>
@@ -199,8 +199,8 @@
               <thead><tr><th>Phase</th><th class="n">Temperature</th><th class="n">Pressure</th><th class="n">Density</th><th class="n">δ</th><th class="n">Core flow</th><th class="n">Volume flow</th><th class="n">Channel speed</th></tr></thead>
               <tbody>
                 <tr class="is-key"><th scope="row">Take-off (45 °C)</th><td class="n">992 K</td><td class="n">4,386 kPa</td><td class="n">15.40 kg/m³</td><td class="n">12.79</td><td class="n">115.6 kg/s</td><td class="n">7.51 m³/s</td><td class="n">20.0 m/s</td></tr>
-                <tr><th scope="row">Climb</th><td class="n">960 K</td><td class="n">3,466 kPa</td><td class="n">12.58 kg/m³</td><td class="n">10.45</td><td class="n">91.6 kg/s</td><td class="n">7.28 m³/s</td><td class="n">19.4 m/s</td></tr>
-                <tr><th scope="row">Idle and taxi</th><td class="n">545 K</td><td class="n">532 kPa</td><td class="n">3.40 kg/m³</td><td class="n">2.82</td><td class="n">34.0 kg/s</td><td class="n">10.0 m³/s</td><td class="n">26.6 m/s</td></tr>
+                <tr><th scope="row">Climb-out (below 3,000 ft)</th><td class="n">960 K</td><td class="n">3,466 kPa</td><td class="n">12.58 kg/m³</td><td class="n">10.45</td><td class="n">91.6 kg/s</td><td class="n">7.28 m³/s</td><td class="n">19.4 m/s</td></tr>
+                <tr><th scope="row">Taxi, approach and landing</th><td class="n">545 K</td><td class="n">532 kPa</td><td class="n">3.40 kg/m³</td><td class="n">2.82</td><td class="n">34.0 kg/s</td><td class="n">10.0 m³/s</td><td class="n">26.6 m/s</td></tr>
               </tbody>
             </table>
           </div>
@@ -365,10 +365,10 @@
             <table class="data-table">
               <thead><tr><th>Phase</th><th class="n">Sand into core</th><th class="n">Push field</th><th class="n">Nominal (3 / 8 µm mix)</th><th class="n">Planning (3 / 8 µm mix)</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Idle and taxi</th><td class="n">10.1 g</td><td class="n">1.9 MV/m</td><td class="n">88.7% / 94.1%</td><td class="n">42.6% / 58.8%</td></tr>
+                <tr><th scope="row">Taxi, approach and landing</th><td class="n">10.1 g</td><td class="n">1.9 MV/m</td><td class="n">88.7% / 94.1%</td><td class="n">42.6% / 58.8%</td></tr>
                 <tr><th scope="row">Take-off</th><td class="n">4.5 g</td><td class="n">7.3 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">71.2% / 73.2%</td></tr>
-                <tr><th scope="row">Climb to 20,000 ft</th><td class="n">9.5 g</td><td class="n">6.1 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">70.3% / 73.0%</td></tr>
-                <tr class="is-key"><th scope="row">Dusty flight</th><td class="n">24.1 g</td><td class="n"></td><td class="n">92.3% / 94.6% (1.8 g through)</td><td class="n">58.9% / 67.1% (9.9 g through)</td></tr>
+                <tr><th scope="row">Climb-out to 3,000 ft</th><td class="n">9.5 g</td><td class="n">6.1 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">70.3% / 73.0%</td></tr>
+                <tr class="is-key"><th scope="row">Take-off and landing, dusty flight</th><td class="n">24.1 g</td><td class="n"></td><td class="n">92.3% / 94.6% (1.8 g through)</td><td class="n">58.9% / 67.1% (9.9 g through)</td></tr>
               </tbody>
             </table>
           </div>
@@ -443,9 +443,9 @@
               <tbody>
                 <tr class="is-key"><th scope="row">Take-off, 45 °C</th><td class="n">7.3 kPa</td><td class="n">0.166%</td></tr>
                 <tr><th scope="row">Take-off, standard day</th><td class="n">6.9 kPa</td><td class="n">0.145%</td></tr>
-                <tr><th scope="row">Climb</th><td class="n">5.7 kPa</td><td class="n">0.164%</td></tr>
+                <tr><th scope="row">Climb-out</th><td class="n">5.7 kPa</td><td class="n">0.164%</td></tr>
                 <tr><th scope="row">Idle</th><td class="n">3.0 kPa</td><td class="n">0.57%</td></tr>
-                <tr><th scope="row">Cruise, voltage off (estimate)</th><td class="n">similar</td><td class="n">about 0.15–0.2%</td></tr>
+                <tr><th scope="row">Climb, cruise and descent, voltage off (estimate)</th><td class="n">similar</td><td class="n">about 0.15–0.2%</td></tr>
               </tbody>
             </table>
           </div>
