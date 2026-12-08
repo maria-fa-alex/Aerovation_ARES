@@ -277,13 +277,12 @@
 
   /* ---------- Flight sand budget: planning or nominal case (index.html) ----------
      Sand into the core per dusty flight, per engine, and the share ARES removes
-     in each phase for fragmented sand: 3 um mass median, lognormal GSD 2
-     (ares_verify.py, recalculated Dec 2026). */
+     in each phase for fragmented sand, 3 um mass-median (ARES calculations, 7 Dec 2026). */
   var budget = document.querySelector("[data-budget]");
   if (budget) {
     var PHASES = { idle: 10.1, takeoff: 4.5, climb: 9.5 };
     var CAPTURE = {
-      planning: { idle: 0.426, takeoff: 0.712, climb: 0.703, total: "9.9", pct: "58.9" },
+      planning: { idle: 0.426, takeoff: 0.713, climb: 0.703, total: "9.9", pct: "58.9" },
       nominal: { idle: 0.887, takeoff: 0.95, climb: 0.95, total: "1.8", pct: "92.3" }
     };
     var MAX = 10.1;
@@ -311,12 +310,12 @@
   /* ---------- Slit pass-rate calculator (ares.html) ----------
      Flight-total removal in the model is close to proportional to the slit pass
      rate e: planning case 39% at e 0.5, 47% at 0.6, 58.9% at 0.75 and 71% at 0.9
-     (k = 0.7847); nominal case 92.3% at e 0.95 (k = 0.972). 24.1 g of sand
+     (k = 0.785); nominal case 92.3% at e 0.95 (k = 0.972). About 24.1 g of sand
      reaches the combustor on a dusty flight without ARES. */
   var calc = document.getElementById("calc");
   if (calc) {
     var eps = document.getElementById("calc-eps");
-    var K = { planning: 0.7847, nominal: 0.972 };
+    var K = { planning: 0.785, nominal: 0.972 };
     var SAND = 24.1;
     var $ = function (id) { return document.getElementById(id); };
     var renderCalc = function () {

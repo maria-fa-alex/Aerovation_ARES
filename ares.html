@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ARES technical data | Aerovation</title>
   <meta name="description"
-    content="The physics proof behind ARES: sparking margins, charging, drift and capture, pressure loss, mass, power and money, for a Trent 1000 HP compressor exit on a 45 °C hot-day take-off.">
+    content="The calculations behind ARES: sparking margins, charging, drift and capture, pressure loss, mass, power and money, for a Trent 1000 HP compressor exit on a 45 °C hot-day take-off.">
   <meta property="og:title" content="ARES technical data | Aerovation">
-  <meta property="og:description" content="Fields 4 to 5× below breakdown with negative polarity, every grain charged to about half its maximum, 0.17% pressure loss, 129 kg, 20 kW.">
+  <meta property="og:description" content="Negative emitters 1.35 to 2.3× below sparking, every grain charged to about half its maximum, 0.17% pressure loss, 129 kg, 19.6 kW.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aerovation.uk/ares.html">
   <meta property="og:site_name" content="Aerovation">
@@ -83,7 +83,7 @@
       </div>
       <div class="wrap" data-enter>
         <h1 id="ares-title">ARES <span class="t-brand">technical data</span></h1>
-        <p class="lede">Our physics proof of 26 November 2026, recalculated in December 2026 from published engine data and physics, for a Trent 1000 on a 45 °C hot-day take-off unless stated. It shows ARES works at the HP compressor exit if it runs at negative polarity. The one number physics cannot settle is the slit pass rate, which needs the bench test. Every input, source and line of the model is in our <a href="https://github.com/maria-fa-alex/ARES_calculations-" target="_blank" rel="noopener">public calculations on GitHub</a>.</p>
+        <p class="lede">Our calculations of 7 December 2026, rechecked against published sources, for a Trent 1000 on a 45 °C hot-day take-off unless stated. They show ARES can work at the HP compressor exit on paper. Two things only tests can settle: the slit pass rate, which our bench cell measures, and corona at 44 bar.</p>
         <div class="btn-row">
           <a href="#calc" class="btn btn--primary" id="ares-cta-calc">Try the slit calculator
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -91,7 +91,7 @@
           <a href="contact.html" class="btn" id="ares-cta-partner">Partner with us</a>
         </div>
         <dl class="at-glance">
-          <div><dt>Spark margin, negative polarity</dt><dd>1.3–2.8×</dd></div>
+          <div><dt>Sparking margin</dt><dd>1.35–2.3×</dd></div>
           <div><dt>Charge per grain</dt><dd>50–59<small>% of max</small></dd></div>
           <div><dt>Distance to the wall</dt><dd>3–15<small>mm</small></dd></div>
           <div><dt>Pressure loss</dt><dd>0.17<small>%</small></dd></div>
@@ -154,19 +154,19 @@
             </svg>
           </div>
           <dl class="spec-list">
-            <div><dt>Location</dt><dd>HP compressor OGVs to combustor dump, replacing the pre-diffuser; a diffuser ahead of it slows the air from about 185 m/s to 20 m/s</dd></div>
-            <div><dt>Air treated</dt><dd>All core air: 115.6 kg/s at a 45 °C take-off</dd></div>
+            <div><dt>Location</dt><dd>HP compressor OGVs to combustor dump, replacing the pre-diffuser</dd></div>
+            <div><dt>Air treated</dt><dd>All core air: 115.6 kg/s at take-off</dd></div>
             <div><dt>Length</dt><dd>14 cm: 6 cm charge + 8 cm push</dd></div>
-            <div><dt>Layout</dt><dd>75 nested 2 mm ring gaps (74.7 needed), mean radius 0.40 m (assumed)</dd></div>
+            <div><dt>Layout</dt><dd>About 75 nested 2 mm ring gaps, mean radius 0.40 m (assumed)</dd></div>
             <div><dt>Air speed in channels</dt><dd>20 m/s</dd></div>
             <div><dt>Charging channels</dt><dd>8 mm wide, toothed emitter edge down the centre, 0.1 mm tip radius</dd></div>
-            <div><dt>Charging voltage</dt><dd>−34.8 kV (negative polarity required)</dd></div>
+            <div><dt>Charging voltage</dt><dd>−34.8 kV, negative polarity</dd></div>
             <div><dt>Push gap</dt><dd>2 mm, HV sheet opposite an earthed slotted sheet</dd></div>
-            <div><dt>Push voltage and field</dt><dd>−14.6 kV, 7.3 MV/m; rounded slit edges</dd></div>
+            <div><dt>Push voltage and field</dt><dd>−14.6 kV, 7.3 MV/m; negative plates with rounded slot edges</dd></div>
             <div><dt>Slits</dt><dd>0.5 mm wide, 30% open, into a hollow plenum</dd></div>
-            <div><dt>Dump flow</dt><dd>0.1% of core air (0.12 kg/s) through a dump duct to the bypass; routing still to be designed</dd></div>
-            <div><dt>Control</dt><dd>ARES-Sense dust sensor; take-off and landing only: on in dust below 3,000 ft</dd></div>
-            <div><dt>Sheets</dt><dd>0.3 mm Haynes 282 nickel superalloy, creep strength to 927 °C; walls run at about 720 °C</dd></div>
+            <div><dt>Dump flow</dt><dd>0.1% of core air (0.12 kg/s) to the IP8 bleed ducts, then the bypass</dd></div>
+            <div><dt>Control</dt><dd>ARES-Sense dust sensor; on only in dust during take-off and landing, below 3,000 ft</dd></div>
+            <div><dt>Sheets</dt><dd>0.3 mm Haynes 282 nickel superalloy, strong to 927 °C; the walls run at about 720 °C</dd></div>
             <div><dt>Insulators</dt><dd>Alumina</dd></div>
           </dl>
         </div>
@@ -179,7 +179,7 @@
         <div class="head">
           <p class="kicker"><b>02</b> Air</p>
           <h2 id="air-title">Air where it works</h2>
-          <p class="lede">Hot and very dense. Density is what makes the design possible. Core flow comes from the ICAO emissions databank bypass ratio and the total airflow, corrected to a 45 °C day; delivery temperature from a polytropic efficiency of 0.90 with temperature-dependent heat capacity; delivery pressure, climb and idle from our cycle model.</p>
+          <p class="lede">Hot and very dense. Density is what makes the design possible. Pressures come from our cycle model and ICAO data; the temperature from compressing the air with a specific heat that changes with temperature.</p>
         </div>
         <div class="doc-body">
           <div class="eq-grid">
@@ -199,8 +199,9 @@
               <thead><tr><th>Phase</th><th class="n">Temperature</th><th class="n">Pressure</th><th class="n">Density</th><th class="n">δ</th><th class="n">Core flow</th><th class="n">Volume flow</th><th class="n">Channel speed</th></tr></thead>
               <tbody>
                 <tr class="is-key"><th scope="row">Take-off (45 °C)</th><td class="n">992 K</td><td class="n">4,386 kPa</td><td class="n">15.40 kg/m³</td><td class="n">12.79</td><td class="n">115.6 kg/s</td><td class="n">7.51 m³/s</td><td class="n">20.0 m/s</td></tr>
-                <tr><th scope="row">Climb-out (below 3,000 ft)</th><td class="n">960 K</td><td class="n">3,466 kPa</td><td class="n">12.58 kg/m³</td><td class="n">10.45</td><td class="n">91.6 kg/s</td><td class="n">7.28 m³/s</td><td class="n">19.4 m/s</td></tr>
-                <tr><th scope="row">Taxi, approach and landing</th><td class="n">545 K</td><td class="n">532 kPa</td><td class="n">3.40 kg/m³</td><td class="n">2.82</td><td class="n">34.0 kg/s</td><td class="n">10.0 m³/s</td><td class="n">26.6 m/s</td></tr>
+                <tr><th scope="row">Take-off (15 °C)</th><td class="n">931 K</td><td class="n">4,772 kPa</td><td class="n">17.87 kg/m³</td><td class="n">14.84</td><td class="n">121.4 kg/s</td><td class="n">6.80 m³/s</td><td class="n">18.1 m/s</td></tr>
+                <tr><th scope="row">Climb-out, below 3,000 ft</th><td class="n">960 K</td><td class="n">3,466 kPa</td><td class="n">12.58 kg/m³</td><td class="n">10.45</td><td class="n">91.6 kg/s</td><td class="n">7.28 m³/s</td><td class="n">19.4 m/s</td></tr>
+                <tr><th scope="row">Idle: taxi, approach, landing</th><td class="n">545 K</td><td class="n">532 kPa</td><td class="n">3.40 kg/m³</td><td class="n">2.82</td><td class="n">34.0 kg/s</td><td class="n">10.0 m³/s</td><td class="n">26.6 m/s</td></tr>
               </tbody>
             </table>
           </div>
@@ -213,32 +214,28 @@
       <div class="wrap doc-grid">
         <div class="head">
           <p class="kicker"><b>03</b> Proof 1</p>
-          <h2 id="spark-title">The electrics work without sparking, at negative polarity</h2>
-          <p class="lede">Both stages run 4 to 5× below the breakdown field of the dense air, while the emitter tips still make corona. A stricter streamer check shows positive polarity would spark; at negative polarity the margin is 1.3 to 2.8×.</p>
+          <h2 id="spark-title">The electrics work without sparking</h2>
+          <p class="lede">With negative polarity, both stages stay 1.35 to 2.8× below the field at which a spark crosses the gap, while the emitter tips still make corona. Positive polarity would spark.</p>
         </div>
         <div class="doc-body">
           <div class="checks grow">
-            <div class="check"><h3>Corona at the tooth tips</h3><span class="check-m">1.2–1.5× above onset</span><div class="meter"><i style="--v:100%"></i><b style="--lim:83.3%"></b></div><p>34.8 kV applied against a 29.0 kV onset (Peek); a lone point starts at 22.5 kV, a smooth wire at 29.8 kV, so real teeth fall in between.</p></div>
-            <div class="check"><h3>Charging channel, 4 mm tip to wall</h3><span class="check-m">4.0× below breakdown</span><div class="meter"><i style="--v:25%"></i></div><p>8.7 MV/m mean field against 35.0 MV/m breakdown. Against the negative-streamer limit the margin is 1.35–2.3×.</p></div>
-            <div class="check"><h3>Push gap, 2 mm</h3><span class="check-m">5.0× below breakdown</span><div class="meter"><i style="--v:20%"></i></div><p>7.3 MV/m (14.6 kV) against 36.5 MV/m breakdown. Against the negative-streamer limit the margin is 1.6–2.8×.</p></div>
-            <div class="check"><h3>Ion current density</h3><span class="check-m">3.4% of limit</span><div class="meter"><i style="--v:3.4%"></i></div><p>0.10 A/m² against a 2.94 A/m² space-charge limit. Townsend's corona law gives 0.22–0.46 A/m², so 0.10 is cautious.</p></div>
+            <div class="check"><h3>Corona at the tooth tips</h3><span class="check-m">1.2–1.55× above onset</span><div class="meter"><i style="--v:100%"></i><b style="--lim:83.3%"></b></div><p>34.8 kV applied against a 22.5–29.8 kV onset, which it must exceed.</p></div>
+            <div class="check"><h3>Charging channel, 4 mm tip to wall</h3><span class="check-m">1.35–2.3× below</span><div class="meter"><i style="--v:74%"></i></div><p>8.70 MV/m mean field, against the field a negative streamer needs to cross the gap. A uniform-gap test would show 4×, but it is the wrong test for a sharp tooth.</p></div>
+            <div class="check"><h3>Push gap, 2 mm</h3><span class="check-m">1.6–2.8× below</span><div class="meter"><i style="--v:62%"></i></div><p>7.31 MV/m (14.6 kV), a fifth of the 36.5 MV/m uniform breakdown. A streamer from a slot edge or a grain on the plate still could not cross.</p></div>
+            <div class="check"><h3>Ion current density</h3><span class="check-m">3.4% of limit</span><div class="meter"><i style="--v:3.4%"></i></div><p>0.10 A/m² against a 2.94 A/m² space-charge limit.</p></div>
           </div>
           <div class="eq-grid">
             <div class="panel eq">
               <p class="eq-tag">Corona onset (Peek's law, tip radius 0.01 cm)</p>
               <p class="math"><var>E</var><sub>c</sub> = 31 <var>δ</var> (1 + <span class="frac"><span>0.308</span><span>√(<var>δ</var> <var>r</var>)</span></span>) = <span class="res">738 kV/cm</span></p>
               <p class="math"><var>V</var><sub>on</sub> = <var>E</var><sub>c</sub> <var>r</var> ln <span class="frac"><span><var>R</var><sub>eq</sub></span><span><var>r</var></span></span> = <span class="res">29.0 kV</span></p>
-              <p>R<sub>eq</sub> = 4g/π = 5.09 mm for a tip 4 mm from each wall. Running at 1.2 × V<sub>on</sub> = 34.8 kV gives steady corona. An ionisation-integral check reproduces Peek's law within 5% and puts onset for real teeth between 22.5 kV (lone point) and 29.8 kV (smooth wire).</p>
+              <p>R<sub>eq</sub> = 4g/π = 5.09 mm for a tip 4 mm from each wall. Running at 1.2 × V<sub>on</sub> = 34.8 kV gives steady corona. The exact field of a 0.1 mm tip 4 mm from the wall puts onset as low as 22.5 kV, so the teeth run at 1.2–1.55× onset.</p>
             </div>
             <div class="panel eq">
               <p class="eq-tag">Breakdown of a uniform gap (Schumann-type fit, g in cm)</p>
               <p class="math"><var>E</var><sub>bd</sub> = 24.36 <var>δ</var> + 6.72 √(<var>δ</var> / <var>g</var>)&ensp;kV/cm</p>
-              <p>The push field is set at a fifth of breakdown. Hot, dusty gas and sharp edges lower breakdown in practice, so this leaves room for them.</p>
+              <p>The push field is set at a fifth of breakdown. But a gap with a sharp tooth sparks when a streamer from the tooth can cross it: the mean field must stay below the streamer stability field, 9.2–15.8 kV/cm for negative streamers and 4.7–5.0 kV/cm for positive ones at sea level, scaled here by density. That is why ARES runs negative. Compressed gas can spark early, so only a test at about 13 times sea-level density settles it.</p>
             </div>
-          </div>
-          <div class="panel">
-            <h3>Why the polarity must be negative</h3>
-            <p>Smooth plates at a fifth of breakdown cannot start a spark, but a slit edge, a tooth or a grain on the plate can start a streamer, and a streamer keeps going if the field everywhere is above its stability field. Scaled to our density, that field is 4.7–5.0 kV/cm for positive streamers and 9.2–15.8 kV/cm for negative ones (published values at 1 atm, scaled by δ). Our fields are 6.8 kV/cm (charging) and 5.7 kV/cm (push) in those units: above the positive limit, below the negative one. So both the emitters and the push sheets run negative, with rounded slit edges, giving 1.35–2.3× margin in the charging channel and 1.6–2.8× in the push gap. Scaling these limits to 44 bar is an assumption the partner-lab test has to check.</p>
           </div>
           <div class="panel">
             <h3>Why it can't work at the intake</h3>
@@ -260,14 +257,14 @@
           <div class="eq-grid">
             <div class="panel eq">
               <p class="eq-tag">Ions available</p>
-              <p class="math"><var>Z</var> = <var>Z</var><sub>0</sub> <span class="frac"><span><var>n</var><sub>0</sub></span><span><var>n</var></span></span> = <span class="res">1.56 × 10⁻⁵ m²/V s</span></p>
+              <p class="math"><var>Z</var> = <span class="frac"><span><var>Z</var><sub>0</sub></span><span><var>δ</var></span></span> = <span class="res">1.56 × 10⁻⁵ m²/V s</span></p>
               <p class="math"><var>N</var> = <span class="frac"><span><var>j</var></span><span><var>e</var> <var>Z</var> <var>E</var></span></span> = <span class="res">4.6 × 10¹⁵ ions/m³</span></p>
-              <p>Z<sub>0</sub> = 1.86 × 10⁻⁴ m²/V s for negative corona ions at standard density (measured range 1.76–1.96). One ion per 70 billion air molecules. The air itself stays essentially uncharged; only the grains are.</p>
+              <p>One ion per 70 billion air molecules. The air itself stays essentially uncharged; only the grains are.</p>
             </div>
             <div class="panel eq">
               <p class="eq-tag">Field charging (Pauthenier)</p>
               <p class="math"><var>τ</var> = <span class="frac"><span>4 <var>ε</var><sub>0</sub> <var>E</var></span><span><var>j</var></span></span> = <span class="res">3.08 ms</span>,&ensp; <var>q</var><sub>f</sub> = <var>q</var><sub>s</sub> <span class="frac"><span><var>t</var></span><span><var>t</var> + <var>τ</var></span></span></p>
-              <p>With t = 0.06 m ÷ 20 m/s = 3.0 ms, t/(t + τ) = 0.49. Diffusion charging adds more, mostly on the smallest grains. Quartz's relative permittivity is 4.5.</p>
+              <p>With t = 0.06 m ÷ 20 m/s = 3.0 ms, t/(t + τ) = 0.50. Diffusion charging adds more, mostly on the smallest grains. Quartz has a relative permittivity of 4.5.</p>
             </div>
           </div>
           <div class="panel">
@@ -330,7 +327,6 @@
               </tbody>
             </table>
           </div>
-          <p class="fine" style="margin-top:0">Recalculated: the drift speeds first published for 2–10 µm grains did not follow from the formula above. Solved properly, larger grains drift faster, so they reach the wall sooner and planning capture rises slightly.</p>
         </div>
       </div>
     </section>
@@ -341,18 +337,18 @@
         <div class="head">
           <p class="kicker"><b>06</b> Capture</p>
           <h2 id="capture-title">Sand removed per flight</h2>
-          <p class="lede">Capture is flat at about 95% (nominal) and 71–73% (planning) from 2 µm up. Over a dusty flight the sand reaching the combustor falls from 24.1 g to 9.9 g (planning) or 1.8 g (nominal).</p>
+          <p class="lede">Capture is flat at about 95% (nominal) and 72% (planning) above 2 µm. Over the take-off and landing of a dusty flight, the sand reaching the combustor falls from 24.1 g to 9.9 g (planning) or 1.8 g (nominal).</p>
         </div>
         <div class="doc-body">
           <div class="panel grow">
             <h3>Capture by grain size, take-off</h3>
             <div class="cap-chart" role="img" aria-label="Capture by grain size. Nominal case: 94.5% at 0.5 microns and 95.0% from 1 to 10 microns. Planning case: 53.7% at 0.5, 65.1% at 1, 71.1% at 2, 72.5% at 3, 73.2% at 5 and 73.5% at 10 microns." style="margin-top:44px">
-              <div class="cap-col"><span class="cap-bar" style="--v:94.5%"><span class="bar-fill is-nom"></span><b>94</b></span><span class="cap-bar" style="--v:53.7%"><span class="bar-fill is-plan"></span><b>54</b></span></div>
+              <div class="cap-col"><span class="cap-bar" style="--v:94.5%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:53.7%"><span class="bar-fill is-plan"></span><b>54</b></span></div>
               <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:65.1%"><span class="bar-fill is-plan"></span><b>65</b></span></div>
               <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:71.1%"><span class="bar-fill is-plan"></span><b>71</b></span></div>
               <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:72.5%"><span class="bar-fill is-plan"></span><b>73</b></span></div>
               <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:73.2%"><span class="bar-fill is-plan"></span><b>73</b></span></div>
-              <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:73.5%"><span class="bar-fill is-plan"></span><b>73</b></span></div>
+              <div class="cap-col"><span class="cap-bar" style="--v:95%"><span class="bar-fill is-nom"></span><b>95</b></span><span class="cap-bar" style="--v:73.5%"><span class="bar-fill is-plan"></span><b>74</b></span></div>
             </div>
             <div class="cap-axis" aria-hidden="true"><span>0.5 µm</span><span>1 µm</span><span>2 µm</span><span>3 µm</span><span>5 µm</span><span>10 µm</span></div>
             <ul class="legend">
@@ -363,16 +359,16 @@
 
           <div class="data-table-wrap">
             <table class="data-table">
-              <thead><tr><th>Phase</th><th class="n">Sand into core</th><th class="n">Push field</th><th class="n">Nominal (3 / 8 µm mix)</th><th class="n">Planning (3 / 8 µm mix)</th></tr></thead>
+              <thead><tr><th>Phase</th><th class="n">Sand into core</th><th class="n">Push field</th><th class="n">Nominal (3 / 8 µm)</th><th class="n">Planning (3 / 8 µm)</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Taxi, approach and landing</th><td class="n">10.1 g</td><td class="n">1.9 MV/m</td><td class="n">88.7% / 94.1%</td><td class="n">42.6% / 58.8%</td></tr>
-                <tr><th scope="row">Take-off</th><td class="n">4.5 g</td><td class="n">7.3 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">71.2% / 73.2%</td></tr>
-                <tr><th scope="row">Climb-out to 3,000 ft</th><td class="n">9.5 g</td><td class="n">6.1 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">70.3% / 73.0%</td></tr>
-                <tr class="is-key"><th scope="row">Take-off and landing, dusty flight</th><td class="n">24.1 g</td><td class="n"></td><td class="n">92.3% / 94.6% (1.8 g through)</td><td class="n">58.9% / 67.1% (9.9 g through)</td></tr>
+                <tr><th scope="row">Idle: taxi, approach, landing</th><td class="n">10.1 g</td><td class="n">1.9 MV/m</td><td class="n">92.1% / 94.9%</td><td class="n">42.7% / 61.0%</td></tr>
+                <tr><th scope="row">Take-off</th><td class="n">4.5 g</td><td class="n">7.3 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">72.5% / 73.4%</td></tr>
+                <tr><th scope="row">Climb-out to 3,000 ft</th><td class="n">9.5 g</td><td class="n">6.1 MV/m</td><td class="n">95.0% / 95.0%</td><td class="n">71.9% / 73.4%</td></tr>
+                <tr class="is-key"><th scope="row">Dusty flight</th><td class="n">24.1 g</td><td class="n"></td><td class="n">92.3% (1.8 g through)</td><td class="n">58.9% (9.9 g through)</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="fine" style="margin-top:0">Idle is the weakest phase: the air there is only a quarter as dense, so it sparks at a lower field. It is also the dustiest, because taxiing stirs up runway dust. Size mix after the fan follows Vogel et al. (2019): fragmented sand at 3 µm mass median, sand as ingested at 8 µm. Each mix is a spread of sizes (lognormal, geometric standard deviation 2), not a single size; grams through are for the 3 µm mix.</p>
+          <p class="fine" style="margin-top:0">Idle is the weakest phase: the air there is only a quarter as dense, so it sparks at a lower field. It is also the dustiest, because taxiing stirs up runway dust. Size mix after the fan follows Vogel et al. (2019): fragmented sand at 3 µm mass median, sand as ingested at 8 µm. The flight totals add up a spread of grain sizes around 3 µm (lognormal, σ<sub>g</sub> = 2); at 8 µm the planning case removes 67.1%.</p>
 
           <div class="panel" id="calc">
             <h3>Slit pass rate calculator</h3>
@@ -410,7 +406,7 @@
                 </div>
               </div>
             </div>
-            <p class="fine">In the model, flight-total removal is proportional to ε: 39% at 0.5, 47% at 0.6, 58.9% at 0.75 and 71% at 0.9 in the planning case. The calculator uses that line.</p>
+            <p class="fine">In the model, flight-total removal is close to proportional to ε: 39% at 0.5, 47% at 0.6, 58.9% at 0.75 and 71% at 0.9 in the planning case. The calculator uses that line.</p>
           </div>
         </div>
       </div>
@@ -435,19 +431,23 @@
               <li><i></i><span>Wall friction (Blasius)</span><b>1.68</b></li>
               <li><i></i><span>Entry and exit, 1.5 q</span><b>4.62</b></li>
             </ul>
-            <p class="fine">Total 7.30 kPa, 0.166% of P3 (0.145% on a standard day). Entry and exit is the biggest term; rounded leading edges and a tapered exit would cut it, but these numbers take no credit for that.</p>
+            <p class="fine">Total 7.30 kPa, 0.166% of P3. Entry and exit is the biggest term; rounded leading edges and a tapered exit would cut it, but these numbers take no credit for that.</p>
           </div>
           <div class="data-table-wrap">
             <table class="data-table">
               <thead><tr><th>Phase</th><th class="n">Pressure loss</th><th class="n">Share of local pressure</th></tr></thead>
               <tbody>
-                <tr class="is-key"><th scope="row">Take-off, 45 °C</th><td class="n">7.3 kPa</td><td class="n">0.166%</td></tr>
-                <tr><th scope="row">Take-off, standard day</th><td class="n">6.9 kPa</td><td class="n">0.145%</td></tr>
+                <tr class="is-key"><th scope="row">Take-off (45 °C)</th><td class="n">7.3 kPa</td><td class="n">0.166%</td></tr>
+                <tr><th scope="row">Take-off (15 °C)</th><td class="n">6.9 kPa</td><td class="n">0.145%</td></tr>
                 <tr><th scope="row">Climb-out</th><td class="n">5.7 kPa</td><td class="n">0.164%</td></tr>
                 <tr><th scope="row">Idle</th><td class="n">3.0 kPa</td><td class="n">0.57%</td></tr>
-                <tr><th scope="row">Climb, cruise and descent, voltage off (estimate)</th><td class="n">similar</td><td class="n">about 0.15–0.2%</td></tr>
+                <tr><th scope="row">Cruise, switched off (estimate)</th><td class="n">similar</td><td class="n">about 0.15–0.2%</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="panel">
+            <h3>The diffuser decides it</h3>
+            <p>ARES replaces the engine's pre-diffuser, so the air must first slow from about 185 m/s to 20 m/s, a ninefold wider passage. A sudden expansion would lose 2.4% more of P3 and erase the business case. A vaned or longer diffuser with a pressure recovery of 0.6 or better costs about nothing extra. The figures here assume one; designing it is an engineering task.</p>
           </div>
           <dl class="spec-list">
             <div><dt>Added to the combustor's 3–4% loss</dt><dd>about +5% of that loss</dd></div>
@@ -457,10 +457,6 @@
             <div><dt>Total engine airflow affected</dt><dd>about 0.01%</dd></div>
             <div><dt>Frontal area blocked by sheets</dt><dd>43%; the gaps are sized for 20 m/s, slower than today's air here</dd></div>
           </dl>
-          <div class="panel">
-            <h3>The inlet diffuser decides the real loss</h3>
-            <p>The air leaves the compressor at about 185 m/s (Mach 0.3, assumed) and must slow to 20 m/s before ARES, an area ratio of 9.3. The engine already slows it in its pre-diffuser and dump, which ARES replaces, so only the difference counts. If ARES just met the air with an abrupt step, that step would add 2.4% of P3, about $159,000 of fuel a year per engine, and wipe out the case. A vaned diffuser recovering 60% of the speed as pressure matches the engine's own loss (taken as 0.4 of the exit dynamic pressure), so ARES adds only its 0.17%. Designing and testing that diffuser (CFD, then a rig) is on our list.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -471,7 +467,7 @@
         <div class="head">
           <p class="kicker"><b>08</b> Mass</p>
           <h2 id="mass-title">Mass: 129 kg per engine</h2>
-          <p class="lede">2.1% of the 6,114 kg dry weight of a Trent 1000 TEN (EASA type certificate). The wall area depends only on how much air is treated and how fast the grains drift.</p>
+          <p class="lede">Roughly 2% of an engine of about six tonnes. The wall area depends only on how much air is treated and how fast the grains drift.</p>
         </div>
         <div class="doc-body">
           <div class="panel">
@@ -480,13 +476,13 @@
               <span style="--v:18.6">18.6</span><span style="--v:37.2">37.2</span><span style="--v:27.9">27.9</span><span style="--v:30">30.0</span><span style="--v:15">15.0</span>
             </div>
             <ul class="stack-key">
-              <li><i></i><span>HV sheets, 7.6 m² of 0.3 mm nickel alloy</span><b>18.6</b></li>
+              <li><i></i><span>HV sheets, 7.5 m² of 0.3 mm Haynes 282</span><b>18.6</b></li>
               <li><i></i><span>Slotted earthed sheets, hollow, two skins</span><b>37.2</b></li>
               <li><i></i><span>Frames, spacers, insulators, teeth</span><b>27.9</b></li>
               <li><i></i><span>Casing extension, up to 4 cm</span><b>30.0</b></li>
               <li><i></i><span>Dump ducts, manifold, valve</span><b>15.0</b></li>
             </ul>
-            <p class="fine">Total 128.8 kg. Moving upstream to thinner air would make it heavier: wall area grows roughly as 1/δ³. The HP compressor exit is the lightest place to clean all the core air.</p>
+            <p class="fine">Total 128.8 kg, 2.1% of the 6,114 kg engine. Moving upstream to thinner air would make it heavier: wall area grows roughly as 1/δ³. The HP compressor exit is the lightest place to clean all the core air.</p>
           </div>
           <div class="data-table-wrap">
             <table class="data-table">
@@ -511,30 +507,30 @@
         <div class="head">
           <p class="kicker"><b>09</b> Power</p>
           <h2 id="power-title">Power, heat and dump flow</h2>
-          <p class="lede">About 20 kW, 0.15 K of heating, and a turbine at most 0.6 K hotter while dumping. All three are small.</p>
+          <p class="lede">About 19.6 kW, 0.15 K of heating, and a turbine at most 0.6 K hotter while dumping. All three are small.</p>
         </div>
         <div class="doc-body">
           <div class="eq-grid">
             <div class="panel eq">
               <p class="eq-tag">Electrical power</p>
               <p class="math"><var>P</var> = <var>j</var> <var>A</var><sub>emit</sub> <var>V</var> = 0.563 A × 34,800 V = <span class="res">19.6 kW</span></p>
-              <p>The push stage draws almost no current: its field is below corona onset. 19.6 kW is 3.9% of one engine's 500 kVA generator capacity on a 787.</p>
+              <p>The push stage draws almost no current: its field is below corona onset. 19.6 kW is about 4% of one engine's generator capacity on a 787, and 0.02% of the combustor's 117 MW.</p>
             </div>
             <div class="panel eq">
               <p class="eq-tag">Turbine temperature while dumping</p>
-              <p class="math">Δ<var>T</var><sub>4</sub> ≤ <span class="frac"><span><var>β</var></span><span>1 − <var>β</var></span></span> <span class="frac"><span><var>c</var><sub>p3</sub></span><span><var>c</var><sub>p4</sub></span></span> (<var>T</var><sub>3</sub> − <var>T</var><sub>0</sub>) = <span class="res">0.6 K</span></p>
-              <p>The HP turbine cannot have to make up more than the whole compression rise of the air dumped, so this is an upper bound. Heat added to the air: 19,600 W ÷ (115.6 kg/s × c<sub>p</sub>) ≈ 0.15 K, which is negligible.</p>
+              <p class="math">Δ<var>T</var><sub>4</sub> ≤ <span class="frac"><span><var>β</var></span><span>1 − <var>β</var></span></span> <span class="frac"><span><var>c</var><sub>p</sub>(<var>T</var><sub>3</sub>)</span><span><var>c</var><sub>p,hot</sub></span></span> (<var>T</var><sub>3</sub> − <var>T</var><sub>amb</sub>) = <span class="res">0.61 K</span></p>
+              <p>The turbine does the same work with 0.1% less gas, and its temperature drop cannot exceed the whole compression rise, which bounds it. Heat added to the air: 19.6 kW ÷ (115.6 kg/s × c<sub>p</sub>) = 0.15 K, which is negligible.</p>
             </div>
           </div>
           <dl class="spec-list">
-            <div><dt>Dump flow</dt><dd>0.12 kg/s (0.1% of core), 5–29× less than the anti-ice bleed the engine is certified for</dd></div>
+            <div><dt>Dump flow</dt><dd>0.12 kg/s (0.1% of core)</dd></div>
             <div><dt>Fuel while dumping</dt><dd>+0.1%, dusty phases only, about 0.75 h a flight</dd></div>
             <div><dt>Fuel cost per engine per year</dt><dd>about $1,250</dd></div>
-            <div><dt>Dump outlet</dt><dd>21 mm² choked orifice (26 mm² with a discharge coefficient of 0.8)</dd></div>
+            <div><dt>Dump outlet</dt><dd>21–26 mm² choked orifice; 5–29× smaller than the anti-ice bleed the engine is already certified for</dd></div>
             <div><dt>Gas speed into the slits</dt><dd>1.7 mm/s; the field drives grains in at 2.6–14 m/s</dd></div>
             <div><dt>Gas speed along the plenums</dt><dd>about 0.6 m/s</dd></div>
-            <div><dt>Settling of a 10 µm grain</dt><dd>about 3.5 mm/s, 170× slower than the plenum flow</dd></div>
-            <div><dt>Sand in the dump air at take-off</dt><dd>about 0.65 g per kg of air, assuming 4.5 g over 60 s</dd></div>
+            <div><dt>Settling of a 10 µm grain</dt><dd>about 3.5 mm/s, far slower than the plenum flow</dd></div>
+            <div><dt>Sand in the dump air at take-off</dt><dd>about 0.7 g per kg of air, assuming 4.5 g over 60 s</dd></div>
           </dl>
         </div>
       </div>
@@ -546,29 +542,27 @@
         <div class="head">
           <p class="kicker"><b>10</b> Checks</p>
           <h2 id="checks-title">Other checks</h2>
-          <p class="lede">No other physical effect stops the design. Seven items need engineering work or testing: hot clogging, thermal expansion, sheet vibration, feedthroughs, corona and spark margin at 44 bar, polarity, and the inlet diffuser.</p>
+          <p class="lede">No other physical effect stops the design. Five items need engineering work or testing: thermal expansion, sheet vibration, feedthroughs, occasional sparks and corona at 44 bar.</p>
         </div>
         <div class="doc-body">
           <div class="data-table-wrap">
             <table class="data-table">
               <thead><tr><th>Check</th><th>Calculation or reasoning</th><th>Result</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Grain inertia</th><td>Relaxation time 14 µs at 2 µm, 0.36 ms at 10 µm. A 10 µm grain lags about 7 mm before full drift speed and still crosses within about 10 mm.</td><td><span class="chip chip--ok">OK</span></td></tr>
+                <tr><th scope="row">Grain inertia</th><td>Relaxation time 14 µs at 2 µm, 0.35 ms at 10 µm. A 10 µm grain lags about 7 mm before full drift speed and still crosses within about 10 mm.</td><td><span class="chip chip--ok">OK</span></td></tr>
                 <tr><th scope="row">Turbulence</th><td>Push-gap Reynolds number 29,800. Eddies of about 1 m/s are below the 2.6–14 m/s drift, and the Deutsch formula already assumes full mixing.</td><td><span class="chip chip--ok">Counted</span></td></tr>
                 <tr><th scope="row">Ionic wind</th><td>About 1.3 m/s sideways, 6% of the 20 m/s flow, pushing towards the walls.</td><td><span class="chip chip--ok">Helps; left out</span></td></tr>
                 <tr><th scope="row">Wall erosion</th><td>Grains hit at 2.6–14 m/s against hundreds of m/s on compressor blades; erosion scales roughly with v<sup>2.5</sup>.</td><td><span class="chip chip--ok">OK</span></td></tr>
                 <tr><th scope="row">Sticky sand and clogging</th><td>CMAS softens above about 1,100 °C; the walls run at about 720 °C. Nothing is stored; grains leave continuously.</td><td><span class="chip chip--test">Hot endurance test</span></td></tr>
                 <tr><th scope="row">Back-corona</th><td>Needs a thick, highly resistive dust layer. Silicate resistivity drops steeply when hot, and the slotted walls are swept clean.</td><td><span class="chip chip--ok">Unlikely</span></td></tr>
-                <tr><th scope="row">Ozone and NO<sub>x</sub></th><td>Ozone breaks down in well under a second above about 250 °C. Corona power is 0.017% of the combustor's 117 MW heat release.</td><td><span class="chip chip--ok">Negligible</span></td></tr>
+                <tr><th scope="row">Ozone and NO<sub>x</sub></th><td>Ozone breaks down in well under a second above about 250 °C. Corona power is about 0.02% of the combustor's 117 MW.</td><td><span class="chip chip--ok">Negligible</span></td></tr>
                 <tr><th scope="row">Humidity</th><td>Relative humidity at 720 °C is close to zero, so no humidity interlock is needed.</td><td><span class="chip chip--ok">OK</span></td></tr>
-                <tr><th scope="row">Materials</th><td>Haynes 282 keeps its creep strength up to 927 °C, well above the 720 °C walls; alumina is good beyond 1,000 °C.</td><td><span class="chip chip--ok">OK</span></td></tr>
+                <tr><th scope="row">Materials</th><td>Haynes 282 keeps its creep strength to 927 °C, well above the walls' 720 °C; alumina is good beyond 1,000 °C.</td><td><span class="chip chip--ok">OK</span></td></tr>
                 <tr><th scope="row">Thermal expansion</th><td>Nickel alloy grows about 1% from cold. Ceramic spacers hold the gaps, but the ring must slide relative to the casing.</td><td><span class="chip chip--task">Engineering task</span></td></tr>
                 <tr><th scope="row">Sheet vibration</th><td>Dynamic pressure is only 3 kPa, but engine vibration is high. Spacers about every 50 mm keep panels stiff.</td><td><span class="chip chip--task">Rig test</span></td></tr>
                 <tr><th scope="row">HV feedthroughs</th><td>35 kV through a 44 bar, 720 °C casing wall needs sealed ceramic bushings.</td><td><span class="chip chip--risk">Development risk</span></td></tr>
                 <tr><th scope="row">Occasional sparks</th><td>Industrial precipitators spark routinely. A current-limited supply cuts and restores voltage in milliseconds.</td><td><span class="chip chip--ok">Standard practice</span></td></tr>
-                <tr><th scope="row">Corona at 44 bar</th><td>The hottest, densest published precipitator test ran at 35.5 bar and 1,366 K: relative density 7.5. ARES needs 12.8, 1.7× denser.</td><td><span class="chip chip--test">Partner-lab test</span></td></tr>
-                <tr><th scope="row">Polarity and spark margin</th><td>Positive polarity would let a streamer from a slit edge cross the gap. Negative polarity gives 1.35–2.3× (charging) and 1.6–2.8× (push), if the 1 atm streamer limits scale with density.</td><td><span class="chip chip--test">Negative polarity; partner-lab test</span></td></tr>
-                <tr><th scope="row">Inlet diffuser</th><td>Must slow the air from about 185 m/s to 20 m/s as well as the engine's own pre-diffuser does; an abrupt step would add 2.4% of P3.</td><td><span class="chip chip--task">Design task, CFD</span></td></tr>
+                <tr><th scope="row">Corona at 44 bar</th><td>The emitters must be negative. The best published hot, high-pressure precipitator test reached 7.5 times sea-level density; ARES needs 12.8.</td><td><span class="chip chip--test">Partner-lab test</span></td></tr>
                 <tr><th scope="row">Failure</th><td>Voltage off leaves 75 open gaps. A broken emitter is impossible: the teeth are part of the sheet.</td><td><span class="chip chip--ok">Engine runs as today</span></td></tr>
               </tbody>
             </table>
@@ -583,27 +577,27 @@
         <div class="head">
           <p class="kicker"><b>11</b> Proof</p>
           <h2 id="proof-title">What is proven, and what needs testing</h2>
-          <p class="lede">Calculation settles the physics. Five things need hardware or design work, and the first is the one the Conrad bench cell is built for.</p>
+          <p class="lede">Calculation settles the physics on paper. Five things need hardware, and the first is the one the Conrad bench cell is built for.</p>
         </div>
         <div class="doc-body">
           <div class="two-lists">
             <div class="panel">
               <h3>Proven by calculation</h3>
               <ul class="tick-list">
-                <li><span>The fields hold <strong>without sparking</strong>: 4 to 5× below breakdown, and 1.3 to 2.8× below the streamer limit at negative polarity.</span></li>
-                <li><span><strong>Corona forms</strong> at the teeth: 34.8 kV against an onset of 22.5–29.8 kV.</span></li>
+                <li><span>With negative emitters the fields hold <strong>without sparking</strong>, 1.35 to 2.3× below the spark field.</span></li>
+                <li><span><strong>Corona forms</strong> at the teeth.</span></li>
                 <li><span>Every grain is <strong>charged to about half</strong> its maximum.</span></li>
                 <li><span>Every grain from 0.5 to 10 µm <strong>reaches the slotted wall</strong> within 15 mm.</span></li>
-                <li><span>The cost is small: <strong>0.17% pressure, 129 kg, 20 kW</strong> and at most +0.6 K while dumping, with a good inlet diffuser.</span></li>
+                <li><span>The cost is small: <strong>0.17% pressure, 129 kg, 19.6 kW</strong> and at most 0.6 K while dumping.</span></li>
               </ul>
             </div>
             <div class="panel">
               <h3>Needs testing</h3>
               <ol class="test-list">
                 <li><span><strong>Slit pass rate ε.</strong> The biggest lever: removal runs from 39% at ε = 0.5 to 71% at ε = 0.9. The Conrad bench cell measures it.</span></li>
-                <li><span><strong>Corona and spark margin at 44 bar.</strong> Published tests reach a relative density of 7.5; we need 12.8, at negative polarity.</span></li>
-                <li><span><strong>Hot endurance.</strong> Clogging, vibration and feedthroughs at 720 °C.</span></li>
-                <li><span><strong>Inlet diffuser.</strong> Slowing the air to 20 m/s with no more loss than the engine's own; CFD, then a rig.</span></li>
+                <li><span><strong>Negative corona at 44 bar.</strong> At 13 times sea-level density; published tests reach 7.5.</span></li>
+                <li><span><strong>Hot endurance.</strong> Clogging, vibration and feedthroughs at about 720 °C.</span></li>
+                <li><span><strong>Diffuser.</strong> It must slow the air ninefold with a pressure recovery of 0.6 or better.</span></li>
                 <li><span><strong>Hot-section share of dust damage.</strong> Assumed 75%. It sets the money case and needs overhaul data.</span></li>
               </ol>
             </div>
@@ -617,26 +611,27 @@
       <div class="wrap doc-grid">
         <div class="head">
           <p class="kicker"><b>12</b> Money</p>
-          <h2 id="money-title">About <span class="t-brand">$145,000</span> a year per engine</h2>
-          <p class="lede">Planning case, per engine per year, if the shop-visit saving holds. That is about $290,000 a year for each 787. The costs add up to $72,600, so that is the saving needed to break even. Price $120,000 per engine, so the buyer is paid back in under a year.</p>
+          <h2 id="money-title">Break-even at <span class="t-brand">$72,600</span> a year per engine</h2>
+          <p class="lede">Everything ARES costs an airline per engine per year, at our price of $120,000 over 12 years: $145,200 for each 787. If our estimated saving holds, the net is about +$144,800 per engine.</p>
         </div>
         <div class="doc-body">
           <div class="data-table-wrap">
             <table class="data-table">
               <thead><tr><th>Item</th><th class="n">US dollars</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Fewer shop visits (time on wing +27.5%)</th><td class="n t-charge">+217,400</td></tr>
-                <tr><th scope="row">Hardware ($120,000 per engine, over 12 years)</th><td class="n">−10,000</td></tr>
-                <tr><th scope="row">Upkeep</th><td class="n">−30,000</td></tr>
+                <tr><th scope="row">Hardware ($120,000 over 12 years)</th><td class="n">−10,000</td></tr>
+                <tr><th scope="row">Upkeep (our estimate)</th><td class="n">−30,000</td></tr>
                 <tr><th scope="row">Fuel for the weight (129 kg)</th><td class="n">−17,900</td></tr>
-                <tr><th scope="row">Fuel for the pressure loss (0.17%)</th><td class="n">−11,100</td></tr>
-                <tr><th scope="row">Electrical power</th><td class="n">−2,400</td></tr>
-                <tr><th scope="row">Fuel while dumping</th><td class="n">−1,200</td></tr>
-                <tr class="is-key"><th scope="row">Net</th><td class="n">about +144,800</td></tr>
+                <tr><th scope="row">Fuel for the pressure loss (0.17%)</th><td class="n">−11,070</td></tr>
+                <tr><th scope="row">Electrical power (19.6 kW, dusty hours only)</th><td class="n">−2,370</td></tr>
+                <tr><th scope="row">Fuel while dumping</th><td class="n">−1,250</td></tr>
+                <tr class="is-key"><th scope="row">Total cost = break-even saving</th><td class="n">−72,600</td></tr>
+                <tr><th scope="row">Fewer shop visits, our estimate (time on wing +27.5%)</th><td class="n t-charge">+217,400</td></tr>
+                <tr class="is-key"><th scope="row">Net, if that estimate holds</th><td class="n">about +144,800</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="fine" style="margin-top:0">Fuel at $1.131/kg (IATA Jet Fuel Price Monitor, December 2026) and 4,752 block hours a year (MIT Airline Data Project), so one engine burns about $13.3M of fuel a year. Fuel for the weight uses the Breguet range equation. The saving assumes 75% of dust damage is in the hot section; no public overhaul data confirms it yet. Every calculation and source is in <a href="https://github.com/maria-fa-alex/ARES_calculations-" target="_blank" rel="noopener">ares_verify.py on GitHub</a>.</p>
+          <p class="fine" style="margin-top:0">Fuel at $1.131/kg over 4,752 flight hours a year. The saving assumes 75% of dust damage is in the hot section and has no public data behind it yet; break-even does not depend on it. A sudden-expansion diffuser would add about $158,600 a year. The calculations are in our Python models.</p>
         </div>
       </div>
     </section>
@@ -649,7 +644,7 @@
           <h2 id="ares-close-title">Test ARES <span class="t-brand">with us</span></h2>
         </div>
         <div>
-          <p class="lede">Our next step is the bench cell for the slit pass rate. After that we need corona and spark tests at 44 bar with negative polarity, a hot rig with the inlet diffuser, and overhaul data from engine makers and MROs.</p>
+          <p class="lede">Our next step is the bench cell for the slit pass rate. After that we need corona tests at 44 bar, a hot rig, and overhaul data from engine makers and MROs.</p>
           <div class="btn-row">
             <a href="contact.html" class="btn btn--primary" id="ares-close-partner">Partner with us
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -691,13 +686,13 @@
     </div>
     <div class="wrap footer-bottom">
       <p>© 2026 Aerovation</p>
-      <p>ARES physics proof 26 November 2026, recalculated December 2026 · Site updated December 2026</p>
+      <p>ARES calculations, 7 December 2026 · Site updated December 2026</p>
     </div>
     <div class="wrap footer-word" aria-hidden="true">ARES</div>
   </footer>
   <!-- @end footer -->
 
-  <script src="assets/js/main.js?v=af63d89d" defer></script>
+  <script src="assets/js/main.js?v=39ce4b3b" defer></script>
 </body>
 
 </html>
